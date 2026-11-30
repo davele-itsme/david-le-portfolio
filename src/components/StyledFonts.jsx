@@ -33,7 +33,7 @@ export const StyledHeader = styled.header`
   justify-content: space-between;
   padding: 30px;
   height: 10vh;
-  z-index: 1;
+  z-index: 10;
 `;
 
 export const StyledLogo = styled.span`

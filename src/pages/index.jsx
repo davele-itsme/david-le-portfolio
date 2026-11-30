@@ -7,6 +7,7 @@ import Layout from "../components/Layout";
 import Seo from "../components/Seo";
 import { P, StyledH1, StyledH2, StyledP } from "../components/StyledFonts";
 import Moon from "../components/Moon";
+import ProjectsAndSkills from "../components/ProjectsAndSkills";
 
 function IndexPage() {
   const sceneEl = useRef(null);
@@ -39,7 +40,9 @@ function IndexPage() {
                   <ReactTyped
                     strings={[
                       "/ Product-minded Software Engineer",
-                      "/ FinTech domain expert",
+                      "/ FinTech & DDD Practitioner",
+                      "/ Product Builder",
+                      "/ AI-Driven Engineering",
                       "/ Advocate for continuous learning",
                       "/ Dreamer",
                     ]}
@@ -76,9 +79,7 @@ function IndexPage() {
               </div>
             </div>
             <div data-anchor="work" className="section">
-              <div className="content">
-                <StyledH2>Projects & Skills</StyledH2>
-              </div>
+              <ProjectsAndSkills />
             </div>
           </ReactFullpage.Wrapper>
         )}

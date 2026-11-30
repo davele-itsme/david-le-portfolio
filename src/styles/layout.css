@@ -83,12 +83,19 @@ body {
   padding-left: 2vw;
 }
 
+#fullpage {
+  position: relative;
+  z-index: 1;
+}
+
 #moon-content {
   position: fixed;
   top: -20vh;
   right: -10vh;
   height: 140vh;
   width: 140vh;
+  z-index: 0;
+  pointer-events: none;
 }
 
 #moon-ring,
