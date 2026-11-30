@@ -1,30 +1,26 @@
 import styled from "styled-components";
 
 export const StyledH1 = styled.h1`
-  @import "../styles/typography.css";
   font-family: "Futura", sans-serif;
   font-weight: bold;
   font-size: 4vw;
-  animation: text 3s alternate 1;
+  animation: text 3s alternate 1 both;
   margin-block: 0.2em;
 `;
 
 export const StyledH2 = styled.h2`
-  @import "../styles/typography.css";
   font-family: "Futura", sans-serif;
   font-weight: bold;
   font-size: 2.5vw;
 `;
 
 export const StyledP = styled.p`
-  @import "../styles/typography.css";
   font-family: "Futura light", sans-serif;
   font-size: 1vw;
   animation: text 0.8s both;
 `;
 
 export const P = styled.p`
-  @import "../styles/typography.css";
   font-family: "Futura light", sans-serif;
   font-size: 0.8vw;
 `;
@@ -41,7 +37,6 @@ export const StyledHeader = styled.header`
 `;
 
 export const StyledLogo = styled.span`
-  @import "../styles/typography.css";
   font-family: "Futura light", sans-serif;
   font-size: 1.5em;
 
