@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.jsx";
+import Moon from "../components/Moon.jsx";
 import { siteConfig } from "../../config/index.js";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
@@ -8,18 +9,30 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 ---
 
-<BaseLayout title="404: Not found">
+<BaseLayout title="404: Page Not Found">
   <Header client:load author={siteConfig.author} base={base} />
   <main class="main-container not-found-page">
+    <Moon base={base} />
+
     <div class="crystal-card not-found-card">
-      <div class="eyebrow-kicker">Error 404</div>
+      <div class="eyebrow-kicker">Error 404 · Lost in Orbit</div>
+      <div class="not-found-code" aria-hidden="true">404</div>
       <h1 class="styled-h2">Page Not Found</h1>
-      <p class="story-p" style="margin: 0.75rem 0 1.25rem;">
-        Looks like this route doesn&#39;t exist or has moved.
+      <p class="not-found-copy">
+        Looks like this route drifted off the map or has moved elsewhere.
       </p>
-      <a class="github-pill-link" href={base}>
-        <span>← Back to portfolio</span>
-      </a>
+
+      <div class="not-found-actions">
+        <a class="github-pill-link not-found-primary" href={base}>
+          <span>← Back to Home</span>
+        </a>
+        <a class="github-pill-link" href={`${base}#about`}>
+          <span>My Story</span>
+        </a>
+        <a class="github-pill-link" href={`${base}#work`}>
+          <span>Projects &amp; Craft</span>
+        </a>
+      </div>
     </div>
   </main>
 </BaseLayout>

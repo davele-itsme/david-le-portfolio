@@ -205,19 +205,70 @@
 
 /* 404 Page */
 .not-found-page {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   padding: 6rem clamp(24px, 6vw, 120px) 3rem;
+  overflow: hidden;
+}
+
+.not-found-page #moon-content {
+  opacity: 0.42;
+  filter: blur(1px);
+  pointer-events: none;
 }
 
 .not-found-card {
   position: relative;
   z-index: 5;
-  max-width: 520px;
-  padding: clamp(24px, 3vw, 36px);
+  width: min(560px, 100%);
+  padding: clamp(28px, 4vw, 44px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-found-code {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0.5rem 0 0.4rem;
+  background: linear-gradient(135deg, #ffffff 15%, rgba(255, 77, 90, 0.9) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(255, 77, 90, 0.25));
+}
+
+.not-found-copy {
+  margin: 0.75rem 0 1.6rem;
+  max-width: 38ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.not-found-primary {
+  border-color: rgba(255, 77, 90, 0.45);
+  background: rgba(255, 77, 90, 0.14);
+}
+
+.not-found-primary:hover {
+  border-color: rgba(255, 77, 90, 0.8);
+  background: rgba(255, 77, 90, 0.24);
 }
 
 /* ==========================================================================
