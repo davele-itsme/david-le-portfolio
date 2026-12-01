@@ -411,6 +411,16 @@ function PortfolioApp({ base = "/" }) {
   const navActiveSection =
     activeSection === "journey" ? "about" : activeSection;
 
+  const handlePointerMove = useCallback((event) => {
+    const target = event.currentTarget;
+    const rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    target.style.setProperty("--mx", `${x.toFixed(1)}%`);
+    target.style.setProperty("--my", `${y.toFixed(1)}%`);
+  }, []);
+
   return (
     <>
       <Header
@@ -419,7 +429,11 @@ function PortfolioApp({ base = "/" }) {
         activeSection={navActiveSection}
         onNavigate={moveToAnchor}
       />
-      <main className="main-container" data-section={navActiveSection}>
+      <main
+        className="main-container"
+        data-section={navActiveSection}
+        onPointerMove={handlePointerMove}
+      >
         <div
           id="fullpage"
           className={`page-sections${isAnimated ? " is-animated" : ""}`}
@@ -429,74 +443,99 @@ function PortfolioApp({ base = "/" }) {
         >
           <section data-anchor="main" className="section" aria-label="Home">
             <div className="section-stage hero-stage">
-              <div className="eyebrow-kicker">
-                Senior Software Engineer &amp; Product Builder &nbsp;·&nbsp; FinTech
-                &amp; Systems
-              </div>
-
-              <div className="animated-logo">
-                <h1 className="styled-h1">DAVID LE</h1>
-                <div className="moving-area">
-                  <div className="moving-line" />
-                </div>
-              </div>
-
-              <p className="styled-p hero-typed-line">
-                <ReactTyped
-                  strings={[
-                    "/ Product-minded Software Engineer",
-                    "/ FinTech Domain Expert",
-                    "/ Domain-Driven Design Practitioner",
-                    "/ Product Builder",
-                    "/ AI-Driven Engineering",
-                    "/ Advocate for continuous learning",
-                    "/ Dreamer",
-                  ]}
-                  typeSpeed={40}
-                  backSpeed={25}
-                  loop
-                />
-              </p>
-
-              <div className="hero-profile-card">
-                <div className="hero-avatar-wrap">
-                  <picture style={{ display: "contents" }}>
-                    <source srcSet={`${base}profile.webp`} type="image/webp" />
-                    <img
-                      src={`${base}profile.png`}
-                      alt="David Le"
-                      id="profile"
-                    />
-                  </picture>
+              <div className="crystal-card hero-glass-panel">
+                <div className="eyebrow-kicker">
+                  Senior Software Engineer &amp; Product Builder &nbsp;·&nbsp;
+                  FinTech &amp; Systems
                 </div>
 
-                <div className="hero-profile-copy">
-                  <div className="hero-profile-role">
-                    Currently{" "}
-                    <a
-                      className="inline-company-link"
-                      href="https://www.mews.com/en/products/payments"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      @Mews
-                    </a>
-                    &nbsp;·&nbsp; Senior Software Engineer, Payments and
-                    Acquiring
+                <div className="animated-logo">
+                  <h1 className="styled-h1">DAVID LE</h1>
+                  <div className="moving-area">
+                    <div className="moving-line" />
                   </div>
-                  <p className="hero-profile-sub">
-                    Building merchant acquiring for Mews Financial Services&apos;
-                    EEA{" "}
-                    <a
-                      className="inline-company-link"
-                      href="https://www.mews.com/en/press/mews-secures-emoney-license"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Electronic Money Institution (EMI) licence
-                    </a>
-                    , granted by De Nederlandsche Bank in 2026.
-                  </p>
+                </div>
+
+                <p className="styled-p hero-typed-line">
+                  <ReactTyped
+                    strings={[
+                      "/ Product-minded Software Engineer",
+                      "/ FinTech Domain Expert",
+                      "/ Domain-Driven Design Practitioner",
+                      "/ Product Builder",
+                      "/ AI-Driven Engineering",
+                      "/ Advocate for continuous learning",
+                      "/ Dreamer",
+                    ]}
+                    typeSpeed={40}
+                    backSpeed={25}
+                    loop
+                  />
+                </p>
+
+                <div className="hero-profile-card">
+                  <div className="hero-avatar-wrap">
+                    <picture style={{ display: "contents" }}>
+                      <source
+                        srcSet={`${base}profile.webp`}
+                        type="image/webp"
+                      />
+                      <img
+                        src={`${base}profile.png`}
+                        alt="David Le"
+                        id="profile"
+                      />
+                    </picture>
+                  </div>
+
+                  <div className="hero-profile-copy">
+                    <div className="hero-profile-role">
+                      Currently{" "}
+                      <a
+                        className="inline-company-link"
+                        href="https://www.mews.com/en/products/payments"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        @Mews
+                      </a>
+                      &nbsp;·&nbsp; Senior Software Engineer, Payments and
+                      Acquiring
+                    </div>
+                    <p className="hero-profile-sub">
+                      Building merchant acquiring for Mews Financial
+                      Services&apos; EEA{" "}
+                      <a
+                        className="inline-company-link"
+                        href="https://www.mews.com/en/press/mews-secures-emoney-license"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Electronic Money Institution (EMI) licence
+                      </a>
+                      , granted by De Nederlandsche Bank in 2026.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="hero-actions-row">
+                  <a
+                    className="liquid-outline-btn"
+                    href="https://github.com/davele-itsme"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>View on GitHub</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button
+                    type="button"
+                    className="liquid-ghost-btn"
+                    onClick={() => moveToAnchor("work")}
+                  >
+                    <span>Selected Work</span>
+                    <span aria-hidden="true">↓</span>
+                  </button>
                 </div>
               </div>
             </div>

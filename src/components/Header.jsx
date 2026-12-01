@@ -99,7 +99,7 @@ function Header({
             >
               <path
                 d="M10 51 L19 15"
-                stroke="#FF4D5A"
+                stroke="#FF858D"
                 strokeWidth="5.4"
                 strokeLinecap="round"
               />

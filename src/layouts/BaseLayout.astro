@@ -30,7 +30,13 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUr
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#020b16" />
+    <meta name="theme-color" content="#08050b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href={`${base}${siteConfig.siteIcon}`} />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
