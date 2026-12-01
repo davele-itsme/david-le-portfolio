@@ -485,8 +485,8 @@ function PortfolioApp({ base = "/" }) {
                     Acquiring
                   </div>
                   <p className="hero-profile-sub">
-                    Helped build merchant acquiring for Mews Financial Services
-                    to support our application for an{" "}
+                    Building merchant acquiring for Mews Financial Services&apos;
+                    EEA{" "}
                     <a
                       className="inline-company-link"
                       href="https://www.mews.com/en/press/mews-secures-emoney-license"
@@ -494,20 +494,10 @@ function PortfolioApp({ base = "/" }) {
                       rel="noopener noreferrer"
                     >
                       Electronic Money Institution (EMI) licence
-                    </a>{" "}
-                    in the European Economic Area. De Nederlandsche Bank granted
-                    the licence in 2026.
+                    </a>
+                    , granted by De Nederlandsche Bank in 2026.
                   </p>
                 </div>
-
-                <button
-                  type="button"
-                  className="hero-explore-btn"
-                  onClick={() => moveToAnchor("work")}
-                >
-                  <span>View Work</span>
-                  <span aria-hidden="true">↓</span>
-                </button>
               </div>
             </div>
           </section>

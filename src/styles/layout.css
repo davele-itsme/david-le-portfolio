@@ -497,12 +497,12 @@ body::before {
 .hero-profile-card {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 20px;
   padding: 20px 0 0 0;
   width: 100%;
-  max-width: 700px;
+  max-width: 580px;
   text-shadow: var(--open-text-shadow);
 }
 
@@ -566,9 +566,10 @@ body::before {
 }
 
 .hero-profile-role {
-  font-size: clamp(0.9rem, 0.98vw, 1.02rem);
+  font-size: clamp(0.96rem, 1.05vw, 1.1rem);
+  font-weight: 500;
   color: #ffffff;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .hero-profile-role strong {
@@ -578,35 +579,9 @@ body::before {
 
 .hero-profile-sub {
   margin: 0;
-  font-size: clamp(0.82rem, 0.88vw, 0.92rem);
-  line-height: 1.48;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.hero-explore-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 15px;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(6, 15, 30, 0.55);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.hero-explore-btn:hover {
-  background: rgba(255, 77, 90, 0.2);
-  border-color: rgba(255, 77, 90, 0.55);
-  transform: translateY(-1px);
+  font-size: clamp(0.8rem, 0.86vw, 0.9rem);
+  line-height: 1.54;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ==========================================================================
@@ -1300,6 +1275,18 @@ body::before {
   color: rgba(255, 255, 255, 0.86);
 }
 
+.hero-profile-sub,
+.timeline-summary-text,
+.timeline-detail-text,
+.tall-card-copy,
+.project-card-desc {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+}
+
 .project-card-meta {
   font-family: var(--font-mono);
   font-size: clamp(0.7rem, 0.74vw, 0.78rem);
@@ -1339,7 +1326,7 @@ body::before {
   width: var(--moon-size);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.68;
 }
 
 #moon-ring,
@@ -1512,7 +1499,7 @@ body::before {
   }
 
   .hero-profile-card {
-    max-width: 800px;
+    max-width: 660px;
     padding-top: 24px;
   }
 }
@@ -1586,7 +1573,7 @@ body::before {
   }
 
   .section-stage.hero-stage {
-    width: calc(var(--hero-frame) * 0.54);
+    width: calc(var(--hero-frame) * 0.46);
     margin-left: var(--hero-gutter);
     padding-inline: 0;
   }
@@ -1655,7 +1642,7 @@ body::before {
     height: 90vw;
     top: 6vh;
     right: -24vw;
-    opacity: 0.34;
+    opacity: 0.45;
   }
 
   .section-stage {
@@ -1743,7 +1730,7 @@ body::before {
     height: 112vw;
     top: 8vh;
     right: -34vw;
-    opacity: 0.28;
+    opacity: 0.38;
   }
 
   .section-stage {
@@ -1765,12 +1752,6 @@ body::before {
   .hero-avatar-wrap {
     width: 56px;
     height: 56px;
-  }
-
-  .hero-explore-btn {
-    grid-column: 1 / -1;
-    justify-content: center;
-    width: 100%;
   }
 
   .bento-grid {
