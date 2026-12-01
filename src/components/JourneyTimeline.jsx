@@ -34,8 +34,25 @@ const SLIDE_ONE_MILESTONES = [
     tags: ["15,000+ Businesses", "85+ Countries", "DDD", "Microservices"],
   },
   {
-    id: "mews-se",
+    id: "czechitas",
     side: "left",
+    displayYear: "2023",
+    period: "2023 - 2024",
+    role: "C# Coach & Mentor",
+    company: "Czechitas",
+    companyUrl: "https://www.czechitas.cz",
+    summary:
+      "Mentored and coached women breaking into software engineering through hands-on C# courses.",
+    details:
+      "Guided students from foundational C# syntax and object-oriented programming to building practical applications, helping women grow their confidence and transition into IT.",
+    tags: ["C# / .NET", "Mentoring", "Education"],
+  },
+];
+
+const SLIDE_TWO_MILESTONES = [
+  {
+    id: "mews-se",
+    side: "right",
     displayYear: "2021",
     period: "2021 - 2023",
     role: "Software Engineer",
@@ -48,12 +65,9 @@ const SLIDE_ONE_MILESTONES = [
       "Integrated Apple Pay, Google Pay, and iDEAL and worked on payment automation for hospitality businesses.",
     tags: ["C# / .NET", "FinTech", "Payments"],
   },
-];
-
-const SLIDE_TWO_MILESTONES = [
   {
     id: "kamstrup",
-    side: "right",
+    side: "left",
     displayYear: "2020",
     period: "2020 - 2021",
     role: "Software Engineer Intern",
@@ -67,7 +81,7 @@ const SLIDE_TWO_MILESTONES = [
   },
   {
     id: "via",
-    side: "left",
+    side: "right",
     displayYear: "2018",
     period: "2018 - 2022",
     role: "Software Engineering",
@@ -78,6 +92,20 @@ const SLIDE_TWO_MILESTONES = [
     details:
       "Built full-stack and three-tier distributed applications in C# / .NET and Java across international agile teams, from foundational systems design through industry engineering projects.",
     tags: ["C# / .NET", "Java", "JavaScript", "Distributed Systems", "SCRUM"],
+  },
+  {
+    id: "gymnasium",
+    side: "left",
+    displayYear: "2010",
+    period: "2010 - 2018",
+    role: "General Education",
+    company: "Gymnasium of František Palacký",
+    companyUrl: "https://www.gfp.cz/",
+    summary:
+      "Completed general academic grammar school in Czechia, participating in regional math competitions.",
+    details:
+      "Chose Math and IT electives alongside core academic studies, completing final graduation exams (Maturita) in Mathematics, Informatics, Czech, and English.",
+    tags: ["Mathematics", "Informatics", "Regional Math Competitions"],
   },
 ];
 
@@ -130,14 +158,18 @@ function MilestoneRow({ item, isOpen, onToggle, isRevealed }) {
 
   const organization = (
     <div className="timeline-org-row">
-      <a
-        className="inline-company-link"
-        href={item.companyUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {item.company}
-      </a>
+      {item.companyUrl ? (
+        <a
+          className="inline-company-link"
+          href={item.companyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {item.company}
+        </a>
+      ) : (
+        <span className="inline-company-link">{item.company}</span>
+      )}
       {item.badgeUrl ? (
         <>
           <span className="timeline-org-sep">·</span>
@@ -220,7 +252,7 @@ function MilestoneRow({ item, isOpen, onToggle, isRevealed }) {
 }
 
 const SLIDE_ONE_DELAYS_MS = [180, 700, 1220];
-const SLIDE_TWO_DELAYS_MS = [780, 1220];
+const SLIDE_TWO_DELAYS_MS = [180, 620, 1060, 1500];
 
 export function JourneySlideOne({ isActive = false, onNavigate }) {
   const [openId, setOpenId] = useState(null);

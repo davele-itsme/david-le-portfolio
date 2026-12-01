@@ -9,7 +9,7 @@
 
 <br />
 
-[![David Le Portfolio Home](docs/screenshots/hero.png)](https://dave-le.com/)
+[![David Le Portfolio Walkthrough](docs/screenshots/portfolio-preview.gif)](https://dave-le.com/)
 
 </div>
 
@@ -24,12 +24,14 @@ Personal portfolio website built with **Astro** and **React**, featuring a calm 
 ## ✨ Sections
 
 - **🏠 Home (`#main`):** Animated hero introduction, rotating role highlights (`react-typed`), and current role card at **Mews**—building merchant acquiring for Mews Financial Services' EEA Electronic Money Institution (EMI) licence granted by De Nederlandsche Bank in 2026.
-- **📖 My Story (`#about` & `#journey`):** Interactive two-slide alternating timeline spanning **2018–2026**:
+- **📖 My Story (`#about` & `#journey`):** Interactive two-slide alternating timeline spanning **2010–2026**:
   - **2025 – 2026 · Current:** Product Builder (Acquiring Tech Lead) at [Mews](https://www.mews.com/en/products/payments)
   - **2023 – 2025:** Senior Software Engineer at Mews (scaling payments across 85+ countries & 15,000+ businesses, SEPA Direct Debit, DDD)
+  - **2023 – 2024:** C# Coach & Mentor at [Czechitas](https://www.czechitas.cz) (mentoring women in IT)
   - **2021 – 2023:** Software Engineer at Mews (Apple Pay, Google Pay, iDEAL, payment automation)
   - **2020 – 2021:** Software Engineer Intern at [Kamstrup](https://www.kamstrup.com) (smart-metering analytics & backend services)
   - **2018 – 2022:** Software Engineering at [VIA University College](https://en.via.dk) in Denmark
+  - **2010 – 2018:** General Education at [Gymnasium of František Palacký](https://www.gfp.cz/)
 - **🛠️ Projects & Craft (`#work`):** Asymmetric bento grid with an **Engineering Profile** capability table (*C# / .NET & Java*, *Domain-Driven Design*, *Payments & EMI Acquiring*, *AI Agent Workflows*, *Rust & TypeScript*) and selected GitHub projects:
   - [Czechitas C# Lectures](https://github.com/davele-itsme/Czechitas-CSharp-2-2024) — Structured C# curriculum and hands-on coding materials
   - [SCRUM Management Tool](https://github.com/davele-itsme/Semester-project-3) — Three-tier collaborative platform in Java & .NET Core
