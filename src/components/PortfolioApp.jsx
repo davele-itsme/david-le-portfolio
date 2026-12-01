@@ -410,6 +410,52 @@ function PortfolioApp({ base = "/" }) {
   const activeIndex = Math.max(0, SECTION_ORDER.indexOf(activeSection));
   const navActiveSection =
     activeSection === "journey" ? "about" : activeSection;
+  const cursorRingRef = useRef(null);
+  const pointerRafRef = useRef(0);
+  const pointerPosRef = useRef({ x: 0, y: 0, mx: 64, my: 38, interactive: false });
+
+  useEffect(() => {
+    return () => {
+      if (pointerRafRef.current) {
+        window.cancelAnimationFrame(pointerRafRef.current);
+      }
+    };
+  }, []);
+
+  const handlePointerMove = useCallback((event) => {
+    const target = event.currentTarget;
+    const rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    pointerPosRef.current.x = event.clientX;
+    pointerPosRef.current.y = event.clientY;
+    pointerPosRef.current.mx = ((event.clientX - rect.left) / rect.width) * 100;
+    pointerPosRef.current.my = ((event.clientY - rect.top) / rect.height) * 100;
+    pointerPosRef.current.interactive = Boolean(
+      event.target?.closest?.("a, button, [role='button']"),
+    );
+
+    if (pointerRafRef.current) return;
+
+    pointerRafRef.current = window.requestAnimationFrame(() => {
+      pointerRafRef.current = 0;
+      const { x, y, mx, my, interactive } = pointerPosRef.current;
+      target.style.setProperty("--mx", `${mx.toFixed(1)}%`);
+      target.style.setProperty("--my", `${my.toFixed(1)}%`);
+
+      if (cursorRingRef.current) {
+        cursorRingRef.current.style.opacity = "1";
+        cursorRingRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${interactive ? 1.35 : 1})`;
+        cursorRingRef.current.classList.toggle("is-interactive", interactive);
+      }
+    });
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    if (cursorRingRef.current) {
+      cursorRingRef.current.style.opacity = "0";
+    }
+  }, []);
 
   return (
     <>
@@ -419,7 +465,17 @@ function PortfolioApp({ base = "/" }) {
         activeSection={navActiveSection}
         onNavigate={moveToAnchor}
       />
-      <main className="main-container" data-section={navActiveSection}>
+      <main
+        className="main-container"
+        data-section={navActiveSection}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
+        <div
+          className="lunar-cursor-ring"
+          ref={cursorRingRef}
+          aria-hidden="true"
+        />
         <div
           id="fullpage"
           className={`page-sections${isAnimated ? " is-animated" : ""}`}
