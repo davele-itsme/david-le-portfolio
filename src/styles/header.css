@@ -1,0 +1,249 @@
+/* ==========================================================================
+   HEADER — Top-Left Smoked-Crystal Island + Top-Right Contact Popover
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 22px;
+  left: clamp(24px, 4vw, 64px);
+  right: clamp(24px, 4vw, 64px);
+  max-width: 2160px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+  animation: headerSlideDown 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+@keyframes headerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header-left-island,
+.header-right-actions {
+  pointer-events: auto;
+}
+
+.header-left-island {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 14px;
+  background: rgba(6, 15, 30, 0.62);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.site-brand:hover {
+  opacity: 0.82;
+}
+
+.site-logo-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-logo-text {
+  font-family: "Futura light", var(--font-sans);
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.island-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.island-nav-link {
+  position: relative;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.58);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.island-nav-link:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.island-nav-link.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.header-right-actions {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.contact-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 77, 90, 0.3) 0%,
+    rgba(255, 77, 90, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 77, 90, 0.48);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contact-cta-btn:hover,
+.contact-cta-btn.is-open {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 77, 90, 0.44) 0%,
+    rgba(255, 77, 90, 0.18) 100%
+  );
+  border-color: rgba(255, 110, 120, 0.78);
+  transform: translateY(-1px);
+}
+
+.cta-arrow {
+  font-size: 0.85rem;
+  color: #ffb3b9;
+}
+
+.contact-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 292px;
+  padding: 16px;
+  border-radius: 16px;
+  z-index: 120;
+  animation: popoverIn 0.16s ease-out;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.contact-popover-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 10px;
+}
+
+.contact-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 10px;
+}
+
+.contact-email-text {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-copy-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 77, 90, 0.45);
+  background: rgba(255, 77, 90, 0.2);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+}
+
+.contact-copy-btn:hover {
+  background: rgba(255, 77, 90, 0.36);
+}
+
+.contact-popover-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-action-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.contact-action-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+

@@ -1,0 +1,299 @@
+/* ==========================================================================
+   SHARED STAGE & TYPOGRAPHY (Balanced for 16:9 AND 21:9/32:9 Ultrawide)
+   ========================================================================== */
+.section-stage {
+  width: min(58vw, 1060px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px clamp(24px, 3vw, 48px) 28px clamp(84px, 6vw, 124px);
+  margin-left: clamp(0px, calc((100vw - 1880px) * 0.35), 340px);
+}
+
+.eyebrow-kicker,
+.crystal-kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.72vw, 0.78rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 12px;
+}
+
+.styled-h1 {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: clamp(2.8rem, 4.8vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  margin: 0;
+  padding-block: 0.18em;
+  animation: text 3s ease 1 both;
+}
+
+.styled-h2 {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: clamp(2rem, 2.75vw, 3.1rem);
+  line-height: 1.1;
+  color: #ffffff;
+  margin: 0;
+}
+
+.styled-p {
+  font-family: "Futura light", var(--font-sans);
+  font-size: clamp(1.02rem, 1.25vw, 1.38rem);
+  color: rgba(255, 255, 255, 0.88);
+  animation: text 0.8s ease both;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2vh, 24px);
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+.hero-stage {
+  align-items: flex-start;
+}
+
+.hero-stage .eyebrow-kicker {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-profile-card::before {
+  transform-origin: left center;
+  animation:
+    heroLineDraw 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both,
+    heroLinePulse 5s ease-in-out 1.4s infinite;
+}
+
+.hero-stage .hero-avatar-wrap {
+  position: relative;
+  animation: heroAvatarIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+  transition: scale 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, scale;
+}
+
+.hero-stage .hero-avatar-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 77, 90, 0.26) 0%,
+    rgba(255, 77, 90, 0) 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  animation: heroAvatarHalo 4.5s ease-in-out 1.4s infinite;
+  transition: opacity 0.24s ease;
+}
+
+.hero-stage .hero-avatar-wrap:hover {
+  scale: 1.06;
+}
+
+.hero-stage .hero-avatar-wrap:hover::after {
+  animation: none;
+  opacity: 0.95;
+}
+
+.hero-stage .hero-profile-role {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+}
+
+.hero-stage .hero-profile-sub {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.86s both;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroLineDraw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes heroLinePulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.45) drop-shadow(0 0 8px rgba(255, 77, 90, 0.55));
+  }
+}
+
+@keyframes heroAvatarIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.76);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes heroAvatarHalo {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+.animated-logo {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.moving-area {
+  top: 0;
+  left: 0;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  animation: line 3s ease 1 forwards;
+  pointer-events: none;
+}
+
+.moving-line {
+  width: 100%;
+  height: 5px;
+  background-color: var(--accent);
+  border-radius: 999px;
+}
+
+.hero-typed-line {
+  margin: 0 0 clamp(22px, 3vh, 34px) 0;
+  min-height: 1.6em;
+}
+
+.hero-profile-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0 0 0;
+  width: 100%;
+  max-width: 580px;
+  text-shadow: var(--open-text-shadow);
+}
+
+.hero-profile-card::before,
+.crystal-tall::before,
+.project-crystal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 77, 90, 0.8) 0%,
+    rgba(255, 255, 255, 0.22) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.hero-avatar-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 77, 90, 0.55)
+  );
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+  flex-shrink: 0;
+}
+
+#profile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.inline-company-link {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 77, 90, 0.55);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.inline-company-link:hover {
+  color: var(--accent-soft);
+  border-bottom-color: var(--accent-soft);
+}
+
+.hero-profile-copy {
+  min-width: 0;
+}
+
+.hero-profile-role {
+  font-size: clamp(0.96rem, 1.05vw, 1.1rem);
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.hero-profile-role strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hero-profile-sub {
+  margin: 0;
+  font-size: clamp(0.8rem, 0.86vw, 0.9rem);
+  line-height: 1.54;
+  color: rgba(255, 255, 255, 0.72);
+}
+

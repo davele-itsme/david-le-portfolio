@@ -1,0 +1,322 @@
+/* ==========================================================================
+   ULTRAWIDE MONITORS (21:9 / 32:9, >= 2200px)
+   ========================================================================== */
+@media (min-width: 2200px) {
+  .section-stage {
+    width: min(54vw, 1220px);
+  }
+
+  .timeline-stage {
+    width: min(60vw, 1320px);
+  }
+
+  .bento-grid {
+    gap: 18px;
+  }
+
+  .hero-profile-card {
+    max-width: 660px;
+    padding-top: 24px;
+  }
+}
+
+/* ==========================================================================
+   LAPTOPS & COMPACT DESKTOPS (<= 1360px)
+   ========================================================================== */
+@media (max-width: 1360px) {
+  .section-stage {
+    width: min(64vw, 940px);
+    padding-left: clamp(68px, 5.5vw, 96px);
+    margin-left: 0;
+  }
+
+  .timeline-stage {
+    width: min(74vw, 1020px);
+  }
+
+  #moon-content {
+    --moon-size: min(96vh, 58vw);
+  }
+}
+
+/* ==========================================================================
+   SHORT DESKTOP VIEWPORTS (e.g., 1366x768 / compact laptop windows)
+   ========================================================================== */
+@media (min-width: 981px) and (max-height: 840px) {
+  .section-stage {
+    padding-top: 74px;
+    padding-bottom: 16px;
+  }
+
+  .timeline-stage {
+    padding-top: 88px;
+  }
+
+  .section-header-row {
+    margin-bottom: 10px;
+  }
+
+  .timeline-rows {
+    gap: 10px;
+  }
+
+  .timeline-content-col {
+    padding: 9px 14px;
+  }
+
+  .timeline-big-year {
+    font-size: 2.1rem;
+  }
+}
+
+@media (min-width: 981px) {
+  .timeline-section {
+    justify-content: flex-start;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .timeline-section .timeline-stage {
+    flex-shrink: 0;
+    min-height: 100%;
+    margin-block: auto;
+    overflow: clip;
+  }
+
+  .main-container {
+    --hero-frame: min(2080px, 88vw);
+    --hero-gutter: calc((100% - var(--hero-frame)) / 2);
+  }
+
+  .section-stage.hero-stage {
+    width: calc(var(--hero-frame) * 0.46);
+    margin-left: var(--hero-gutter);
+    padding-inline: 0;
+  }
+
+  #moon-content {
+    right: calc(
+      var(--hero-gutter) + var(--hero-frame) * 0.21 - var(--moon-size) / 2
+    );
+  }
+}
+
+/* ==========================================================================
+   TABLETS & MOBILE (<= 980px — Native free vertical scroll)
+   ========================================================================== */
+@media (max-width: 980px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: clip;
+  }
+
+  .main-container,
+  .page-sections {
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    overflow: visible;
+    overflow-x: clip;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .section {
+    display: block;
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .section[data-anchor="main"] {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  #slider-scroll-down {
+    display: none;
+  }
+
+  .main-container::before {
+    background: linear-gradient(
+      180deg,
+      rgba(2, 10, 20, 0.35) 0%,
+      rgba(2, 10, 20, 0.72) 100%
+    );
+  }
+
+  #moon-content {
+    --moon-opacity: 0.42;
+    width: 90vw;
+    height: 90vw;
+    top: 6vh;
+    right: -24vw;
+    opacity: var(--moon-opacity);
+    filter: none;
+  }
+
+  .section-stage {
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 0 auto;
+    padding: 6.5rem 1.5rem 3.5rem;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .crystal-tall {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .timeline-stage.is-slide-one {
+    padding-bottom: 1rem;
+  }
+
+  .timeline-stage.is-slide-two {
+    padding-top: 0.5rem;
+  }
+
+  .timeline-bridge-row {
+    display: none;
+  }
+
+  .timeline-split-wrap.is-first-half .timeline-center-spine {
+    bottom: -28px;
+  }
+
+  .timeline-split-wrap.is-second-half .timeline-center-spine {
+    top: 0;
+  }
+}
+
+/* ==========================================================================
+   MOBILE PHONES (<= 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .site-header {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .header-left-island {
+    padding: 6px 10px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .site-logo-text {
+    display: none;
+  }
+
+  .island-nav {
+    padding-left: 10px;
+    gap: 2px;
+  }
+
+  .island-nav-link {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
+
+  .contact-cta-btn {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    border-radius: 11px;
+  }
+
+  .contact-popover {
+    width: min(288px, calc(100vw - 24px));
+  }
+
+  #moon-content {
+    --moon-opacity: 0.34;
+    width: 112vw;
+    height: 112vw;
+    top: 8vh;
+    right: -34vw;
+    opacity: var(--moon-opacity);
+    filter: none;
+  }
+
+  .section-stage {
+    padding: 5.5rem 1rem 2.75rem;
+  }
+
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .hero-profile-card {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding-top: 16px;
+  }
+
+  .hero-avatar-wrap {
+    width: 56px;
+    height: 56px;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-center-spine {
+    --spine-tx: 0px;
+    left: 14px;
+    transform: translateX(var(--spine-tx));
+  }
+
+  .timeline-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .timeline-year-col {
+    display: none;
+  }
+
+  .timeline-axis-col {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 12px;
+  }
+
+  .timeline-content-col {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    padding: 10px 12px;
+  }
+
+  .timeline-mobile-year {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+
+  .crystal-card {
+    border-radius: 16px;
+  }
+}

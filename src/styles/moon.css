@@ -1,0 +1,278 @@
+/* ==========================================================================
+   MOON STAGE, COMETS & SCROLL RAIL
+   ========================================================================== */
+.night-sky-comets {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sky-comet {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(190, 222, 255, 0.55) 55%,
+    rgba(255, 255, 255, 0.98) 100%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.sky-comet::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translateY(-50%);
+  box-shadow: 0 0 6px 1px rgba(190, 222, 255, 0.65);
+}
+
+.sky-comet-a {
+  top: 14%;
+  left: 6%;
+  width: 140px;
+  animation: cometStreakA 6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s infinite;
+}
+
+.sky-comet-b {
+  top: 42%;
+  left: 3%;
+  width: 108px;
+  animation: cometStreakB 8.5s cubic-bezier(0.22, 0.61, 0.36, 1) 2.5s infinite;
+}
+
+@keyframes cometStreakA {
+  0%,
+  28% {
+    opacity: 0;
+    transform: translate3d(-40px, -24px, 0) rotate(28deg) scaleX(0.5);
+  }
+  38% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0.6;
+    transform: translate3d(380px, 200px, 0) rotate(28deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(440px, 232px, 0) rotate(28deg) scaleX(0.7);
+  }
+}
+
+@keyframes cometStreakB {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translate3d(-30px, -16px, 0) rotate(22deg) scaleX(0.5);
+  }
+  52% {
+    opacity: 0.62;
+  }
+  88% {
+    opacity: 0.5;
+    transform: translate3d(310px, 126px, 0) rotate(22deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(360px, 146px, 0) rotate(22deg) scaleX(0.7);
+  }
+}
+
+#moon-content {
+  --moon-size: min(100vh, 62vw);
+  --moon-opacity: 0.82;
+  position: fixed;
+  top: calc(50% - var(--moon-size) / 2);
+  height: var(--moon-size);
+  width: var(--moon-size);
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--moon-opacity);
+  filter: brightness(1.02);
+  animation: moonRiseIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@keyframes moonRiseIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: var(--moon-opacity);
+    transform: scale(1);
+  }
+}
+
+#moon-ring,
+#stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  margin: 0 auto;
+}
+
+#moon {
+  height: 40%;
+  width: 40%;
+}
+
+#clouds {
+  height: 48%;
+  width: auto;
+}
+
+#portfolio {
+  height: fit-content;
+  width: fit-content;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+#moon,
+#portfolio,
+#clouds {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+#slider-scroll-down {
+  position: fixed;
+  left: 36px;
+  bottom: 0;
+  z-index: 10;
+  color: rgba(255, 255, 255, 0.75);
+  transform: rotateZ(-90deg);
+  transform-origin: left bottom;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  margin: 0;
+  padding: 0 0 0 84px;
+  line-height: 1.5em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  animation: scrollRailIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+}
+
+@keyframes scrollRailIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#slider-scroll-down:hover {
+  color: var(--accent);
+}
+
+#bounce-line {
+  display: block;
+  position: absolute;
+  width: 62px;
+  height: 1px;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#bounce-line::after {
+  content: " ";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: auto;
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  animation: bounce-line 2.2s linear infinite both;
+}
+
+/* 404 Page */
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6rem clamp(24px, 6vw, 120px) 3rem;
+}
+
+.not-found-card {
+  position: relative;
+  z-index: 5;
+  max-width: 520px;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes line {
+  0%,
+  15% {
+    transform: scaleX(0) translateY(100%);
+  }
+  20%,
+  25% {
+    transform: scaleX(1) translateY(100%);
+  }
+  50% {
+    transform: scaleX(1) translateY(0%);
+  }
+  70%,
+  100% {
+    transform: scaleX(0.5);
+  }
+}
+
+@keyframes text {
+  0%,
+  25% {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+  50%,
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes bounce-line {
+  0% {
+    width: 0;
+    right: auto;
+    left: 0;
+  }
+  40% {
+    width: 100%;
+    right: auto;
+    left: 0;
+  }
+  60% {
+    width: 100%;
+    right: 0;
+    left: auto;
+  }
+  80%,
+  100% {
+    width: 0;
+    right: 0;
+    left: auto;
+  }
+}
+

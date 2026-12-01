@@ -1,0 +1,199 @@
+@import "./typography.css";
+
+:root {
+  --bg-deep: #020913;
+  --bg-mid: #041326;
+  --bg-glow: #092448;
+  --accent: #ff4d5a;
+  --accent-soft: #ff6b76;
+
+  /* Option D Smoked-Crystal Material */
+  --crystal-fill: linear-gradient(
+    180deg,
+    rgba(15, 29, 54, 0.66) 0%,
+    rgba(4, 11, 22, 0.8) 100%
+  );
+  --crystal-fill-tall: linear-gradient(
+    165deg,
+    rgba(22, 42, 76, 0.68) 0%,
+    rgba(5, 13, 26, 0.84) 100%
+  );
+  --crystal-fill-hover: linear-gradient(
+    180deg,
+    rgba(22, 42, 76, 0.76) 0%,
+    rgba(7, 17, 34, 0.88) 100%
+  );
+  --crystal-border: rgba(255, 255, 255, 0.09);
+  --crystal-border-hover: rgba(255, 255, 255, 0.2);
+  --crystal-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --crystal-blur: blur(28px) saturate(170%);
+
+  /* Open (card-less) surfaces: readable over the moon via layered dark halo */
+  --open-text-shadow:
+    0 1px 2px rgba(2, 9, 19, 0.92), 0 2px 18px rgba(2, 9, 19, 0.88),
+    0 0 36px rgba(2, 9, 19, 0.7);
+
+  --font-display: "Futura", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Varela", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  font-family: var(--font-sans);
+  height: 100%;
+  color: #ffffff;
+  background-color: var(--bg-deep);
+  overflow: hidden;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+a {
+  color: inherit;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Fixed viewport night-sky glow so gradient stays locked across all sections */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 24% 20%,
+    var(--bg-glow) 0%,
+    var(--bg-mid) 56%,
+    var(--bg-deep) 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.main-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Soft directional atmospheric vignette + pointer-reactive silver-moonlight halo */
+.main-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      520px circle at var(--mx, 64%) var(--my, 38%),
+      rgba(210, 228, 255, 0.11) 0%,
+      rgba(96, 152, 232, 0.05) 36%,
+      transparent 66%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(2, 10, 20, 0.58) 0%,
+      rgba(2, 10, 20, 0.22) 45%,
+      rgba(2, 10, 20, 0) 70%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lunar-cursor-ring {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .lunar-cursor-ring {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(210, 228, 255, 0.38);
+    box-shadow: 0 0 14px rgba(130, 184, 255, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+    transition:
+      border-color 0.18s ease,
+      opacity 0.18s ease;
+    will-change: transform;
+  }
+
+  .lunar-cursor-ring.is-interactive {
+    border-color: rgba(255, 77, 90, 0.78);
+  }
+}
+
+.page-sections {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+}
+
+.page-sections.is-animated {
+  -webkit-transition: transform 700ms ease;
+  transition: transform 700ms ease;
+}
+
+.section {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Reusable Smoked-Crystal Card with signature Chromatic Top Specular Lip */
+.crystal-card {
+  position: relative;
+  border-radius: 18px;
+  background: var(--crystal-fill);
+  backdrop-filter: var(--crystal-blur);
+  -webkit-backdrop-filter: var(--crystal-blur);
+  border: 1px solid var(--crystal-border);
+  box-shadow: var(--crystal-shadow);
+  overflow: hidden;
+}
+
+.crystal-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 38%,
+    rgba(255, 77, 90, 0.56) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
