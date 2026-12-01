@@ -54,23 +54,28 @@ Personal portfolio website built with **Astro** and **React**, featuring a calm 
 ```text
 ├── config/
 │   └── index.js                # Site metadata and navigation config
-├── public/                     # Static assets (moon, stars, clouds, profile, manifest)
+├── public/                     # Static assets (moon, stars, clouds, profile, CNAME, manifest)
 ├── src/
 │   ├── components/
 │   │   ├── Header.jsx          # Floating navigation island & contact popover
 │   │   ├── JourneyTimeline.jsx # Two-slide interactive career timeline
 │   │   ├── Moon.jsx            # Parallax night-sky moon stage
-│   │   ├── PortfolioApp.jsx    # Main full-page section controller & hero
+│   │   ├── PortfolioApp.jsx    # Main section layout & hero stage
 │   │   └── ProjectsAndSkills.jsx # Bento grid for capabilities & projects
+│   ├── data/
+│   │   └── timeline.js         # Career timeline milestone data
+│   ├── hooks/
+│   │   └── useSectionNavigation.js # Wheel, keyboard, touch & hash navigation hook
 │   ├── layouts/
 │   │   └── BaseLayout.astro    # HTML shell, SEO & Open Graph metadata
 │   ├── pages/
 │   │   ├── index.astro         # Entry page
 │   │   └── 404.astro           # Custom 404 page
 │   └── styles/
-│       ├── layout.css
+│       ├── layout.css          # Modular CSS entry manifest
+│       ├── base.css / header.css / hero.css / timeline.css / projects.css / moon.css / responsive.css
 │       └── typography.css
-└── astro.config.mjs            # Astro & GitHub Pages base path configuration
+└── astro.config.mjs            # Astro & custom domain site configuration
 ```
 
 ---
