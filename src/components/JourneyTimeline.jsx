@@ -6,7 +6,7 @@ const SLIDE_ONE_MILESTONES = [
     side: "left",
     displayYear: "2026",
     period: "2025 - 2026 · Current",
-    role: "Acquiring Tech Lead",
+    role: "Product Builder (Acquiring Tech Lead)",
     company: "Mews",
     companyUrl: "https://www.mews.com/en/products/payments",
     badgeText: "EEA EMI Licence",
@@ -15,29 +15,23 @@ const SLIDE_ONE_MILESTONES = [
     summary:
       "Leading the acquiring domain for Mews's regulated Electronic Money Institution licence in Europe.",
     details:
-      "Operating as Tech Lead and Product Builder on Mews Financial Services (authorized by De Nederlandsche Bank), shaping the product and technical roadmap end-to-end as Mews becomes the first hospitality OS in the EEA to unify hotel operations and regulated finance.",
-    tags: [
-      "Acquiring Tech Lead",
-      "EEA EMI",
-      "Product Builder",
-      "42M+ Stays",
-      "AI Workflows",
-    ],
+      "Driving the technical roadmap for acquiring at Mews Financial Services and shaping product direction with the product manager. Mews Financial Services holds an Electronic Money Institution (EMI) licence granted by De Nederlandsche Bank.",
+    tags: ["EEA EMI"],
   },
   {
     id: "mews-senior",
     side: "right",
     displayYear: "2023",
     period: "2023 - 2025",
-    role: "Senior Software Engineer & Squad Lead",
+    role: "Senior Software Engineer",
     company: "Mews",
     companyUrl: "https://www.mews.com/en/products/payments",
     isMews: true,
     summary:
-      "Promoted to Senior and Squad Lead, scaling hospitality payments across 85+ countries.",
+      "Promoted to Senior Software Engineer, scaling hospitality payments across 85+ countries.",
     details:
-      "Led a squad owning core payment reliability and global expansion across 15,000+ hospitality businesses and 42M+ guest stays, mentoring engineers and driving architectural quality.",
-    tags: ["Squad Lead", "15,000+ Businesses", "85+ Countries", "Architecture"],
+      "Improved payment automation, built SEPA Direct Debit workflows, and applied Domain-Driven Design (DDD) practices to help decompose the payments monolith into microservices.",
+    tags: ["15,000+ Businesses", "85+ Countries", "DDD", "Microservices"],
   },
   {
     id: "mews-se",
@@ -51,8 +45,8 @@ const SLIDE_ONE_MILESTONES = [
     summary:
       "Joined FinTech R&D to build seamless, high-trust payment flows for global hospitality.",
     details:
-      "Designed and shipped payment integrations and settlement workflows grounded in Domain-Driven Design across thousands of hospitality properties worldwide.",
-    tags: ["C# / .NET", "FinTech", "Payments", "DDD"],
+      "Integrated Apple Pay, Google Pay, and iDEAL and worked on payment automation for hospitality businesses.",
+    tags: ["C# / .NET", "FinTech", "Payments"],
   },
 ];
 
@@ -80,15 +74,16 @@ const SLIDE_TWO_MILESTONES = [
     company: "VIA University College",
     companyUrl: "https://en.via.dk",
     summary:
-      "Studied software architecture, distributed systems, and C# / Java engineering in Denmark.",
+      "Studied software architecture, distributed systems, C#, Java, JavaScript, and MAL in Denmark. Earned a 12, the highest grade on the Danish scale, for my final project.",
     details:
       "Built full-stack and three-tier distributed applications in C# / .NET and Java across international agile teams, from foundational systems design through industry engineering projects.",
-    tags: ["C# / .NET", "Java", "Distributed Systems", "SCRUM"],
+    tags: ["C# / .NET", "Java", "JavaScript", "Distributed Systems", "SCRUM"],
   },
 ];
 
 function MilestoneRow({ item, isOpen, onToggle }) {
   const isLeft = item.side === "left";
+  const detailId = `${item.id}-details`;
 
   const yearBlock = (
     <div
@@ -100,60 +95,53 @@ function MilestoneRow({ item, isOpen, onToggle }) {
     </div>
   );
 
-  const contentBlock = (
-    <div
-      className={`timeline-content-col ${isLeft ? "is-left" : "is-right"}${
-        isOpen ? " is-open" : ""
-      }`}
-      role="button"
-      tabIndex={0}
-      aria-expanded={isOpen}
-      onClick={onToggle}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onToggle();
-        }
-      }}
-    >
-      <div className="timeline-entry-top">
-        <div className="timeline-mobile-year">{item.period}</div>
-        <div className="timeline-role-row">
-          <h3 className="timeline-role-heading">{item.role}</h3>
-          <span className="timeline-toggle-pill" aria-hidden="true">
-            {isOpen ? "Less −" : "More +"}
-          </span>
-        </div>
-        <div className="timeline-org-row">
+  const organization = (
+    <div className="timeline-org-row">
+      <a
+        className="inline-company-link"
+        href={item.companyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {item.company}
+      </a>
+      {item.badgeUrl ? (
+        <>
+          <span className="timeline-org-sep">·</span>
           <a
-            className="inline-company-link"
-            href={item.companyUrl}
+            className="inline-company-link timeline-emi-link"
+            href={item.badgeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(event) => event.stopPropagation()}
           >
-            {item.company}
+            {item.badgeText} ↗
           </a>
-          {item.badgeUrl ? (
-            <>
-              <span className="timeline-org-sep">·</span>
-              <a
-                className="inline-company-link timeline-emi-link"
-                href={item.badgeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(event) => event.stopPropagation()}
-              >
-                {item.badgeText} ↗
-              </a>
-            </>
-          ) : null}
-        </div>
+        </>
+      ) : null}
+    </div>
+  );
+
+  const contentBlock = (
+    <div
+      className={`timeline-content-col ${isLeft ? "is-left" : "is-right"}${isOpen ? " is-open" : ""}`}
+    >
+      <div className="timeline-mobile-year">{item.period}</div>
+      <div className="timeline-role-row">
+        <h3 className="timeline-role-heading">{item.role}</h3>
+        <button
+          type="button"
+          className="timeline-toggle-pill"
+          aria-label={`${isOpen ? "Less" : "More"} about ${item.role}`}
+          aria-expanded={isOpen}
+          aria-controls={detailId}
+          onClick={onToggle}
+        >
+          {isOpen ? "Less −" : "More +"}
+        </button>
       </div>
-
+      {organization}
       <p className="timeline-summary-text">{item.summary}</p>
-
-      <div className={`timeline-expand-wrap${isOpen ? " is-open" : ""}`}>
+      <div id={detailId} className="timeline-expand-wrap" aria-hidden={!isOpen}>
         <div className="timeline-expand-inner">
           <p className="timeline-detail-text">{item.details}</p>
           <div className="timeline-tag-list">
@@ -175,9 +163,7 @@ function MilestoneRow({ item, isOpen, onToggle }) {
       : "";
 
   return (
-    <div
-      className={`timeline-row${rowStateClass}${isOpen ? " is-expanded" : ""}`}
-    >
+    <div className={`timeline-row${rowStateClass}`}>
       {isLeft ? contentBlock : yearBlock}
 
       <div className="timeline-axis-col">
@@ -185,6 +171,8 @@ function MilestoneRow({ item, isOpen, onToggle }) {
           type="button"
           className="timeline-node-btn"
           aria-label={`Toggle ${item.role} details`}
+          aria-expanded={isOpen}
+          aria-controls={detailId}
           onClick={onToggle}
         >
           <span className="timeline-node-dot" />

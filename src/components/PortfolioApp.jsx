@@ -192,6 +192,15 @@ function PortfolioApp({ base = "/" }) {
 
       if (!isScrollingVertically) return;
 
+      const timeline = e.target.closest?.(".timeline-section");
+      if (timeline) {
+        const { scrollTop, scrollHeight, clientHeight } = timeline;
+        const canScroll = deltaY > 0
+          ? scrollTop < scrollHeight - clientHeight - 1
+          : scrollTop > 0;
+        if (canScroll) return;
+      }
+
       e.preventDefault();
 
       if (delta === 0) return;
@@ -410,7 +419,7 @@ function PortfolioApp({ base = "/" }) {
         activeSection={navActiveSection}
         onNavigate={moveToAnchor}
       />
-      <main className="main-container">
+      <main className="main-container" data-section={navActiveSection}>
         <div
           id="fullpage"
           className={`page-sections${isAnimated ? " is-animated" : ""}`}
@@ -421,7 +430,7 @@ function PortfolioApp({ base = "/" }) {
           <section data-anchor="main" className="section" aria-label="Home">
             <div className="section-stage hero-stage">
               <div className="eyebrow-kicker">
-                Senior Software Engineer &amp; Tech Lead &nbsp;·&nbsp; FinTech
+                Senior Software Engineer &amp; Product Builder &nbsp;·&nbsp; FinTech
                 &amp; Systems
               </div>
 
@@ -449,7 +458,7 @@ function PortfolioApp({ base = "/" }) {
                 />
               </p>
 
-              <div className="crystal-card hero-profile-card">
+              <div className="hero-profile-card">
                 <div className="hero-avatar-wrap">
                   <picture style={{ display: "contents" }}>
                     <source srcSet={`${base}profile.webp`} type="image/webp" />
@@ -463,21 +472,31 @@ function PortfolioApp({ base = "/" }) {
 
                 <div className="hero-profile-copy">
                   <div className="hero-profile-role">
-                    Currently @{" "}
+                    Currently{" "}
                     <a
                       className="inline-company-link"
                       href="https://www.mews.com/en/products/payments"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Mews
-                    </a>{" "}
-                    &nbsp;·&nbsp; Tech Lead, Payments &amp; EMI Acquiring
+                      @Mews
+                    </a>
+                    &nbsp;·&nbsp; Senior Software Engineer, Payments and
+                    Acquiring
                   </div>
                   <p className="hero-profile-sub">
-                    Crafting seamless, compliant payment and acquiring
-                    experiences for 15,000+ hospitality businesses and 42M+
-                    guest stays worldwide.
+                    Helped build merchant acquiring for Mews Financial Services
+                    to support our application for an{" "}
+                    <a
+                      className="inline-company-link"
+                      href="https://www.mews.com/en/press/mews-secures-emoney-license"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Electronic Money Institution (EMI) licence
+                    </a>{" "}
+                    in the European Economic Area. De Nederlandsche Bank granted
+                    the licence in 2026.
                   </p>
                 </div>
 

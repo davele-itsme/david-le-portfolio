@@ -63,7 +63,7 @@ function ProjectsAndSkills() {
       </div>
 
       <div className="bento-grid">
-        <div className="crystal-card crystal-tall">
+        <div className="crystal-tall">
           <div>
             <div className="crystal-kicker">Engineering Profile</div>
             <h3 className="tall-card-title">
@@ -89,7 +89,7 @@ function ProjectsAndSkills() {
 
         {PROJECTS.map(({ title, url, description, tags }) => (
           <a
-            className="crystal-card project-crystal-card"
+            className="project-crystal-card"
             key={title}
             href={url}
             target="_blank"
