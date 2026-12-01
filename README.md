@@ -23,7 +23,7 @@ Personal portfolio website built with **Astro** and **React**, featuring a calm 
 
 ## ✨ Sections
 
-- **🏠 Home (`#main`):** Animated hero introduction, rotating role highlights (`react-typed`), and current role card at **Mews**—building merchant acquiring for Mews Financial Services' EEA Electronic Money Institution (EMI) licence granted by De Nederlandsche Bank in 2026.
+- **🏠 Home (`#main`):** Animated hero introduction, rotating role highlights (`react-typed`), and current role card at **Mews**, building merchant acquiring for Mews Financial Services' EEA Electronic Money Institution (EMI) licence granted by De Nederlandsche Bank in 2026.
 - **📖 My Story (`#about` & `#journey`):** Interactive two-slide alternating timeline spanning **2010–2026**:
   - **2025 – 2026 · Current:** Product Builder (Acquiring Tech Lead) at [Mews](https://www.mews.com/en/products/payments)
   - **2023 – 2025:** Senior Software Engineer at Mews (scaling payments across 85+ countries & 15,000+ businesses, SEPA Direct Debit, DDD)
@@ -33,10 +33,10 @@ Personal portfolio website built with **Astro** and **React**, featuring a calm 
   - **2018 – 2022:** Software Engineering at [VIA University College](https://en.via.dk) in Denmark
   - **2010 – 2018:** General Education at [Gymnasium of František Palacký](https://www.gfp.cz/)
 - **🛠️ Projects & Craft (`#work`):** Asymmetric bento grid with an **Engineering Profile** capability table (*C# / .NET & Java*, *Domain-Driven Design*, *Payments & EMI Acquiring*, *AI Agent Workflows*, *Rust & TypeScript*) and selected GitHub projects:
-  - [Czechitas C# Lectures](https://github.com/davele-itsme/Czechitas-CSharp-2-2024) — Structured C# curriculum and hands-on coding materials
-  - [SCRUM Management Tool](https://github.com/davele-itsme/Semester-project-3) — Three-tier collaborative platform in Java & .NET Core
-  - [Castle Road](https://github.com/davele-itsme/Castle-road) — Isometric 3D game engineered in Unity with C#
-  - [Sharestead](https://github.com/davele-itsme/Sharestead) — Community Android app built with Java, Firebase & Maps
+  - [Czechitas C# Lectures](https://github.com/davele-itsme/Czechitas-CSharp-2-2024) - Structured C# curriculum and hands-on coding materials
+  - [SCRUM Management Tool](https://github.com/davele-itsme/Semester-project-3) - Three-tier collaborative platform in Java & .NET Core
+  - [Castle Road](https://github.com/davele-itsme/Castle-road) - Isometric 3D game engineered in Unity with C#
+  - [Sharestead](https://github.com/davele-itsme/Sharestead) - Community Android app built with Java, Firebase & Maps
 
 ---
 
