@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Parallax from "parallax-js";
 import { ReactTyped } from "react-typed";
 import Header from "./Header.jsx";
+import { JourneySlideOne, JourneySlideTwo } from "./JourneyTimeline.jsx";
 import Moon from "./Moon.jsx";
 import ProjectsAndSkills from "./ProjectsAndSkills.jsx";
 import { siteConfig } from "../../config/index.js";
 
-const SECTION_ORDER = ["main", "about", "work"];
+const SECTION_ORDER = ["main", "about", "journey", "work"];
 const SCROLLING_SPEED = 700;
 const DESKTOP_MEDIA_QUERY = "(min-width: 981px)";
 
@@ -43,7 +44,7 @@ function isAccelerating(scrollings) {
 
 function PortfolioApp({ base = "/" }) {
   const sceneEl = useRef(null);
-  const [activeSection, setActiveSection] = useState(getInitialSection);
+  const [activeSection, setActiveSection] = useState("main");
   const [isAnimated, setIsAnimated] = useState(false);
 
   const activeSectionRef = useRef(activeSection);
@@ -54,12 +55,30 @@ function PortfolioApp({ base = "/" }) {
 
   activeSectionRef.current = activeSection;
 
-  // Enable CSS transition after initial frame so deep links (/#work) start in place without sliding on load
+  // Sync initial URL hash after hydration without transition, then enable smooth 700ms ease transitions
   useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      setIsAnimated(true);
+    const initial = getInitialSection();
+    if (initial !== "main") {
+      activeSectionRef.current = initial;
+      setActiveSection(initial);
+      if (!isDesktopViewport()) {
+        document
+          .querySelector(`[data-anchor="${initial}"]`)
+          ?.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    }
+
+    let innerRaf = 0;
+    const outerRaf = window.requestAnimationFrame(() => {
+      innerRaf = window.requestAnimationFrame(() => {
+        setIsAnimated(true);
+      });
     });
-    return () => window.cancelAnimationFrame(rafId);
+
+    return () => {
+      window.cancelAnimationFrame(outerRaf);
+      window.cancelAnimationFrame(innerRaf);
+    };
   }, []);
 
   useEffect(() => {
@@ -380,13 +399,15 @@ function PortfolioApp({ base = "/" }) {
   };
 
   const activeIndex = Math.max(0, SECTION_ORDER.indexOf(activeSection));
+  const navActiveSection =
+    activeSection === "journey" ? "about" : activeSection;
 
   return (
     <>
       <Header
         author={siteConfig.author}
         base={base}
-        activeSection={activeSection}
+        activeSection={navActiveSection}
         onNavigate={moveToAnchor}
       />
       <main className="main-container">
@@ -400,7 +421,8 @@ function PortfolioApp({ base = "/" }) {
           <section data-anchor="main" className="section" aria-label="Home">
             <div className="section-stage hero-stage">
               <div className="eyebrow-kicker">
-                Senior Backend Engineer &nbsp;·&nbsp; FinTech &amp; Systems
+                Senior Software Engineer &amp; Tech Lead &nbsp;·&nbsp; FinTech
+                &amp; Systems
               </div>
 
               <div className="animated-logo">
@@ -440,12 +462,21 @@ function PortfolioApp({ base = "/" }) {
 
                 <div className="hero-profile-copy">
                   <div className="hero-profile-role">
-                    Currently @ <strong>Mews</strong> &nbsp;·&nbsp; Payments
-                    &amp; Web Standards
+                    Currently @{" "}
+                    <a
+                      className="inline-company-link"
+                      href="https://www.mews.com/en/products/payments"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Mews
+                    </a>{" "}
+                    &nbsp;·&nbsp; Tech Lead, Payments &amp; EMI Acquiring
                   </div>
                   <p className="hero-profile-sub">
-                    Crafting inclusive, high-trust payment experiences for
-                    5,000+ hospitality businesses and 2M+ guests worldwide.
+                    Crafting seamless, compliant payment and acquiring
+                    experiences for 15,000+ hospitality businesses and 42M+
+                    guest stays worldwide.
                   </p>
                 </div>
 
@@ -463,61 +494,18 @@ function PortfolioApp({ base = "/" }) {
 
           <section
             data-anchor="about"
-            className="section"
-            aria-label="My Story"
+            className="section timeline-section"
+            aria-label="My Story (2018 to 2021)"
           >
-            <div className="section-stage story-stage">
-              <div className="section-header-row">
-                <div>
-                  <div className="eyebrow-kicker">02 — Journey</div>
-                  <h2 className="styled-h2">My Story</h2>
-                </div>
-              </div>
+            <JourneySlideOne onNavigate={moveToAnchor} />
+          </section>
 
-              <div className="story-bento">
-                <div className="crystal-card story-main-card">
-                  <p className="story-p">
-                    Currently, I work at <strong>Mews</strong>, where I grew
-                    from Junior Engineer into Senior Backend Engineer within 2.5
-                    years. Here I focus on crafting thoughtful and inclusive
-                    payment experiences that adhere to web standards for over
-                    5,000 businesses and 2,000,000 guests all around the world.
-                  </p>
-                  <p className="story-p">
-                    Before Mews, I was a Backend Engineer Intern at{" "}
-                    <strong>Kamstrup</strong>, working on a suite of data
-                    analytics tools and services tailored toward utility
-                    customers across Europe.
-                  </p>
-                  <p className="story-p">
-                    My current goal is to broaden and deepen my technical
-                    expertise — evolving into a full-stack and staff-level
-                    engineer capable of owning complex problems end-to-end with
-                    broader product and architectural impact.
-                  </p>
-                </div>
-
-                <div className="story-side-col">
-                  <div className="crystal-card story-stat-card">
-                    <div className="crystal-kicker">Current Impact</div>
-                    <div className="stat-big">5,000+ Businesses</div>
-                    <p className="stat-desc">
-                      Powering global hospitality payments for 2M+ guests at
-                      Mews — promoted Junior to Senior in 2.5 years.
-                    </p>
-                  </div>
-
-                  <div className="crystal-card story-stat-card">
-                    <div className="crystal-kicker">Trajectory</div>
-                    <div className="stat-big">Staff &amp; Full-Stack</div>
-                    <p className="stat-desc">
-                      Combining deep backend DDD &amp; FinTech foundations with
-                      product UI, AI agent workflows, and Rust.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <section
+            data-anchor="journey"
+            className="section timeline-section"
+            aria-label="My Story (2023 to 2026)"
+          >
+            <JourneySlideTwo onNavigate={moveToAnchor} />
           </section>
 
           <section

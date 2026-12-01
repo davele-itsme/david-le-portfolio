@@ -3,7 +3,7 @@ import { AiFillGithub } from "react-icons/ai";
 const CAPABILITIES = [
   { name: "C# / .NET & Java", category: "Core" },
   { name: "Domain-Driven Design", category: "Architecture" },
-  { name: "FinTech & Payments", category: "Domain" },
+  { name: "Payments & EMI Acquiring", category: "Domain" },
   { name: "AI Agent Workflows", category: "Tooling" },
   { name: "Rust & TypeScript", category: "Expanding" },
 ];
@@ -44,7 +44,7 @@ function ProjectsAndSkills() {
     <div className="section-stage work-stage">
       <div className="section-header-row">
         <div>
-          <div className="eyebrow-kicker">03 — Selected Work</div>
+          <div className="eyebrow-kicker">03 &nbsp;·&nbsp; Selected Work</div>
           <h2 className="styled-h2">Projects &amp; Craft</h2>
         </div>
 
@@ -67,12 +67,12 @@ function ProjectsAndSkills() {
           <div>
             <div className="crystal-kicker">Engineering Profile</div>
             <h3 className="tall-card-title">
-              Product-minded Backend &amp; Systems
+              Product-minded Software &amp; Systems
             </h3>
             <p className="tall-card-copy">
               Experienced in C#, Java, and Domain-Driven Design across FinTech
               products, using AI-assisted workflows and agent orchestration in
-              daily engineering — while expanding into Rust for memory-safe
+              daily engineering while expanding into Rust for memory-safe
               systems.
             </p>
           </div>

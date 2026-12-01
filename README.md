@@ -35,7 +35,7 @@ Designed with a calm night-sky theme, smooth full-page scrolling, and interactiv
 ## ✨ Inside the Portfolio
 
 - **🏠 Home:** Animated introduction, rotating highlights, and an interactive night-sky moon scene.
-- **📖 My Story:** My path from backend intern at Kamstrup to Senior Backend Engineer at Mews crafting payment experiences for thousands of businesses and millions of guests worldwide, and where I'm headed next.
+- **📖 My Story:** My path from software engineer intern at Kamstrup to Senior Software Engineer and Tech Lead at Mews, working on regulated EMI acquiring and payment experiences for 15,000+ hospitality businesses across 85+ countries.
 - **🛠️ Projects & Skills:** Curated highlights of my core skills and featured GitHub work:
   - [Czechitas C# Lectures](https://github.com/davele-itsme/Czechitas-CSharp-2-2024): Hands-on C# course materials & mentoring
   - [SCRUM Management Tool](https://github.com/davele-itsme/Semester-project-3): Three-tier Java & .NET Core application
