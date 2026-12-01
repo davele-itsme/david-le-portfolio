@@ -8,17 +8,62 @@ import { StyledA, StyledHeader, StyledLogo } from "./StyledFonts";
 function Header({ author }) {
   const [isNavOpen, setIsNavOpen] = useState(false);
 
+  const handleLogoClick = () => {
+    setIsNavOpen(false);
+    if (typeof window !== "undefined" && window.fullpage_api) {
+      window.fullpage_api.moveTo("main");
+    }
+  };
+
   return (
     <StyledHeader>
-      <div>
-        <StyledLogo>
-          <img height="30px" src="favicon.png" alt="Logo" />
+      <div
+        className="row-div"
+        role="button"
+        tabIndex={0}
+        onClick={handleLogoClick}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            handleLogoClick();
+          }
+        }}
+        style={{ gap: "10px", cursor: "pointer" }}
+      >
+        <StyledLogo style={{ display: "inline-flex", alignItems: "center" }}>
+          <svg
+            viewBox="0 0 74 64"
+            width="34"
+            height="30"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="David Le logo"
+          >
+            <path
+              d="M10 51 L19 15"
+              stroke="#FF4D5A"
+              strokeWidth="5.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M27 17.5 H34.5 C42.2 17.5 47.5 23.5 47.5 32.5 C47.5 41.5 42.2 47.5 34.5 47.5 H27 V17.5 Z"
+              stroke="currentColor"
+              strokeWidth="4.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M54.5 17.5 V47.5 H67"
+              stroke="currentColor"
+              strokeWidth="4.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </StyledLogo>
         <StyledLogo>{author}</StyledLogo>
       </div>
 
       {isNavOpen ? (
-        <NavMenu setIsNavOpen={() => setIsNavOpen(!isNavOpen)} />
+        <NavMenu closeMenu={() => setIsNavOpen(false)} />
       ) : null}
 
       <div className="row-div">

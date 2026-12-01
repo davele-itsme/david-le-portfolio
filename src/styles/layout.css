@@ -148,6 +148,7 @@ body {
     position: absolute;
     left: 45px;
     bottom: 0;
+    z-index: 2;
     color: #fff;
     transform: rotateZ(-90deg);
     transform-origin: left bottom;

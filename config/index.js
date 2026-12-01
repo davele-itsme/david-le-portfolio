@@ -2,7 +2,7 @@ module.exports = {
   author: "David Le",
   siteDescription: "Vietnamese software engineer based in Europe",
   siteUrl: "https://davidle.gatsbyjs.io/",
-  siteTitle: "Product-minded Software Engineer",
+  siteTitle: "Product Builder",
   siteLanguage: "en_US",
   siteIcon: "static/favicon.png",
   seoTitleSuffix: "Portfolio",
@@ -11,16 +11,24 @@ module.exports = {
 
   navLinks: [
     {
+      name: "/ Home",
+      anchor: "main",
+      url: "/#main",
+    },
+    {
       name: "/ About",
-      url: "/about",
+      anchor: "about",
+      url: "/#about",
     },
     {
       name: "/ Work",
-      url: "/work",
+      anchor: "work",
+      url: "/#work",
     },
     {
       name: "/ Contact",
-      url: "/contact",
+      url: "mailto:ledaodavid@gmail.com",
+      external: true,
     },
   ],
 };

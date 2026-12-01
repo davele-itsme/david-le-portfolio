@@ -84,7 +84,25 @@ function IndexPage() {
           </ReactFullpage.Wrapper>
         )}
       />
-      <div id="slider-scroll-down">
+      <div
+        id="slider-scroll-down"
+        role="button"
+        tabIndex={0}
+        onClick={() => {
+          if (typeof window !== "undefined" && window.fullpage_api) {
+            window.fullpage_api.moveSectionDown();
+          }
+        }}
+        onKeyDown={(event) => {
+          if (
+            (event.key === "Enter" || event.key === " ") &&
+            typeof window !== "undefined" &&
+            window.fullpage_api
+          ) {
+            window.fullpage_api.moveSectionDown();
+          }
+        }}
+      >
         SCROLL DOWN
         <span id="bounce-line" />
       </div>

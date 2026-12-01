@@ -1,9 +1,10 @@
-import { Link } from "gatsby";
-import React from "react";
+import React, { useEffect } from "react";
+import PropTypes from "prop-types";
+import { navigate } from "gatsby";
 import styled from "styled-components";
 import { navLinks } from "../../config";
 
-const StyledNavMenu = styled.div`
+const StyledNavMenu = styled.nav`
   position: fixed;
   top: 0;
   right: 0;
@@ -15,31 +16,68 @@ const StyledNavMenu = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 0.4rem;
 `;
 
-const StyledLink = styled(Link)`
-  color: #FFFFFF;
+const StyledNavLink = styled.a`
+  color: #ffffff;
   text-decoration: none;
   font-size: clamp(3rem, 4vw, 6vw);
-  font-family: Impact; Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
   animation: text 1.6s alternate 1;
-
   user-select: none;
+  cursor: pointer;
 
   &:hover {
-    transition: .3s all ease-in-out;
+    transition: 0.3s all ease-in-out;
     color: #4a586b;
   }
 `;
 
-function NavMenu() {
+function NavMenu({ closeMenu }) {
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [closeMenu]);
+
+  const handleClick = (event, { anchor, url, external }) => {
+    if (external) {
+      closeMenu();
+      return;
+    }
+
+    event.preventDefault();
+    closeMenu();
+
+    if (anchor && typeof window !== "undefined" && window.fullpage_api) {
+      window.fullpage_api.moveTo(anchor);
+    } else {
+      navigate(url);
+    }
+  };
+
   return (
-    <StyledNavMenu>
-      {navLinks.map(({ name, url }) => (
-        <StyledLink to={url}>{name}</StyledLink>
+    <StyledNavMenu aria-label="Primary navigation">
+      {navLinks.map((item) => (
+        <StyledNavLink
+          key={item.name}
+          href={item.url}
+          onClick={(event) => handleClick(event, item)}
+        >
+          {item.name}
+        </StyledNavLink>
       ))}
     </StyledNavMenu>
   );
 }
+
+NavMenu.propTypes = {
+  closeMenu: PropTypes.func.isRequired,
+};
 
 export default NavMenu;

@@ -45,7 +45,7 @@ const SkillNote = styled.p`
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.82);
   margin: 0 0 1.25rem 0;
-  max-width: 640px;
+  max-width: 520px;
 `;
 
 const ProjectsGrid = styled.div`
