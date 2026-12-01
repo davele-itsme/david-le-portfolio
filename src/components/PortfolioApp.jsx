@@ -517,7 +517,10 @@ function PortfolioApp({ base = "/" }) {
             className="section timeline-section"
             aria-label="My Story (2018 to 2021)"
           >
-            <JourneySlideOne onNavigate={moveToAnchor} />
+            <JourneySlideOne
+              isActive={activeSection === "about"}
+              onNavigate={moveToAnchor}
+            />
           </section>
 
           <section
@@ -525,7 +528,10 @@ function PortfolioApp({ base = "/" }) {
             className="section timeline-section"
             aria-label="My Story (2023 to 2026)"
           >
-            <JourneySlideTwo onNavigate={moveToAnchor} />
+            <JourneySlideTwo
+              isActive={activeSection === "journey"}
+              onNavigate={moveToAnchor}
+            />
           </section>
 
           <section
@@ -533,7 +539,7 @@ function PortfolioApp({ base = "/" }) {
             className="section"
             aria-label="Projects and Craft"
           >
-            <ProjectsAndSkills />
+            <ProjectsAndSkills isActive={activeSection === "work"} />
           </section>
         </div>
         <div

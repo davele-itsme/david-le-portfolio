@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { AiFillGithub } from "react-icons/ai";
 
 const CAPABILITIES = [
@@ -39,10 +40,41 @@ const PROJECTS = [
   },
 ];
 
-function ProjectsAndSkills() {
+const WORK_ITEM_DELAYS_MS = [0, 140, 280, 420, 560];
+
+function ProjectsAndSkills({ isActive = false }) {
+  const [revealedCount, setRevealedCount] = useState(0);
+  const completedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isActive || completedRef.current) return undefined;
+
+    const timers = [];
+    const startTimer = window.setTimeout(() => {
+      WORK_ITEM_DELAYS_MS.forEach((delayMs, index) => {
+        const itemTimer = window.setTimeout(() => {
+          setRevealedCount((prev) => Math.max(prev, index + 1));
+          if (index === WORK_ITEM_DELAYS_MS.length - 1) {
+            completedRef.current = true;
+          }
+        }, delayMs);
+        timers.push(itemTimer);
+      });
+    }, 380);
+
+    timers.push(startTimer);
+    return () => {
+      if (!completedRef.current) {
+        timers.forEach((id) => window.clearTimeout(id));
+      }
+    };
+  }, [isActive]);
+
   return (
     <div className="section-stage work-stage">
-      <div className="section-header-row">
+      <div
+        className={`section-header-row work-anim-item${revealedCount >= 1 ? " is-work-revealed" : ""}`}
+      >
         <div>
           <div className="eyebrow-kicker">03 &nbsp;·&nbsp; Selected Work</div>
           <h2 className="styled-h2">Projects &amp; Craft</h2>
@@ -63,7 +95,9 @@ function ProjectsAndSkills() {
       </div>
 
       <div className="bento-grid">
-        <div className="crystal-tall">
+        <div
+          className={`crystal-tall work-anim-item${revealedCount >= 1 ? " is-work-revealed" : ""}`}
+        >
           <div>
             <div className="crystal-kicker">Engineering Profile</div>
             <h3 className="tall-card-title">
@@ -87,9 +121,9 @@ function ProjectsAndSkills() {
           </div>
         </div>
 
-        {PROJECTS.map(({ title, url, description, tags }) => (
+        {PROJECTS.map(({ title, url, description, tags }, index) => (
           <a
-            className="project-crystal-card"
+            className={`project-crystal-card work-anim-item${revealedCount >= index + 2 ? " is-work-revealed" : ""}`}
             key={title}
             href={url}
             target="_blank"
