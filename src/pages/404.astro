@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.jsx";
+import { siteConfig } from "../../config/index.js";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout title="404: Not found">
+  <Header client:load author={siteConfig.author} base={base} />
+  <main class="main-container not-found-page">
+    <h1 class="styled-h1">404: Page Not Found</h1>
+    <p class="styled-p">Woops. Looks like this page doesn&#39;t exist.</p>
+  </main>
+</BaseLayout>

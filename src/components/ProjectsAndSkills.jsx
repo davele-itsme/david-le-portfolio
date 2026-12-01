@@ -1,144 +1,4 @@
-import React from "react";
-import styled from "styled-components";
 import { AiFillGithub } from "react-icons/ai";
-import { StyledH2 } from "./StyledFonts";
-
-const SectionContainer = styled.div`
-  width: 58%;
-  max-width: 800px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 11vh 2vw 5vh clamp(76px, 6vw, 100px);
-  box-sizing: border-box;
-`;
-
-const Heading = styled(StyledH2)`
-  margin: 0 0 1rem 0;
-`;
-
-const SkillGroup = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 0.75rem;
-`;
-
-const SkillBadge = styled.span`
-  font-family: "Futura light", sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.03em;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(2, 11, 22, 0.78);
-  border: 1px solid
-    ${({ $accent }) =>
-      $accent ? "rgba(255, 77, 90, 0.65)" : "rgba(255, 255, 255, 0.18)"};
-  color: #ffffff;
-  backdrop-filter: blur(8px);
-`;
-
-const SkillNote = styled.p`
-  font-family: "Futura light", sans-serif;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
-  margin: 0 0 1.25rem 0;
-  max-width: 520px;
-`;
-
-const ProjectsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-  width: 100%;
-`;
-
-const ProjectCard = styled.a`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.9rem 1rem;
-  border-radius: 10px;
-  text-decoration: none;
-  color: #ffffff;
-  background: rgba(2, 11, 22, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    border-color: #ff4d5a;
-    background: rgba(6, 32, 65, 0.88);
-  }
-`;
-
-const CardHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.35rem;
-`;
-
-const ProjectTitle = styled.h3`
-  font-family: "Futura", sans-serif;
-  font-size: 0.95rem;
-  font-weight: bold;
-  margin: 0;
-  color: #ffffff;
-`;
-
-const Arrow = styled.span`
-  color: #ff4d5a;
-  font-size: 0.9rem;
-  flex-shrink: 0;
-`;
-
-const ProjectDesc = styled.p`
-  font-family: "Futura light", sans-serif;
-  font-size: 0.76rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.78);
-  margin: 0 0 0.55rem 0;
-`;
-
-const TagRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-`;
-
-const Tag = styled.span`
-  font-family: "Futura light", sans-serif;
-  font-size: 0.68rem;
-  color: #ff8a93;
-  background: rgba(255, 77, 90, 0.14);
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-`;
-
-const MoreLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 1rem;
-  font-family: "Futura light", sans-serif;
-  font-size: 0.85rem;
-  color: #ffffff;
-  text-decoration: none;
-  width: fit-content;
-  border-bottom: 1px solid rgba(255, 77, 90, 0.65);
-  padding-bottom: 0.15rem;
-  transition: color 0.2s ease, border-color 0.2s ease;
-
-  &:hover {
-    color: #ff4d5a;
-    border-color: #ff4d5a;
-  }
-`;
 
 const SKILLS = [
   { label: "Domain-Driven Design (DDD)", accent: true },
@@ -184,57 +44,66 @@ const PROJECTS = [
 
 function ProjectsAndSkills() {
   return (
-    <SectionContainer>
-      <Heading>Projects &amp; Skills</Heading>
+    <div className="projects-section">
+      <h2 className="styled-h2 projects-heading">Projects &amp; Skills</h2>
 
-      <SkillGroup>
+      <div className="skill-group">
         {SKILLS.map(({ label, accent }) => (
-          <SkillBadge key={label} $accent={accent}>
+          <span
+            key={label}
+            className={`skill-badge${accent ? " skill-badge--accent" : ""}`}
+          >
             {label}
-          </SkillBadge>
+          </span>
         ))}
-      </SkillGroup>
+      </div>
 
-      <SkillNote>
+      <p className="skill-note">
         Experienced in C#, Java, and Domain-Driven Design across FinTech
         products, using AI-assisted workflows and agent orchestration in daily
         engineering. Currently expanding into Rust for high-performance,
         memory-safe systems development.
-      </SkillNote>
+      </p>
 
-      <ProjectsGrid>
+      <div className="projects-grid">
         {PROJECTS.map(({ title, url, description, tags }) => (
-          <ProjectCard
+          <a
+            className="project-card"
             key={title}
             href={url}
             target="_blank"
             rel="noopener noreferrer"
           >
             <div>
-              <CardHeader>
-                <ProjectTitle>{title}</ProjectTitle>
-                <Arrow aria-hidden="true">↗</Arrow>
-              </CardHeader>
-              <ProjectDesc>{description}</ProjectDesc>
+              <div className="project-card-header">
+                <h3 className="project-title">{title}</h3>
+                <span className="project-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </div>
+              <p className="project-desc">{description}</p>
             </div>
-            <TagRow>
+            <div className="project-tags">
               {tags.map((tag) => (
-                <Tag key={tag}>{tag}</Tag>
+                <span className="project-tag" key={tag}>
+                  {tag}
+                </span>
               ))}
-            </TagRow>
-          </ProjectCard>
+            </div>
+          </a>
         ))}
-      </ProjectsGrid>
+      </div>
 
-      <MoreLink
+      <a
+        className="more-link"
         href="https://github.com/davele-itsme?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
       >
         <AiFillGithub size="1.15em" />
         Explore more on GitHub ↗
-      </MoreLink>
-    </SectionContainer>
+      </a>
+    </div>
   );
 }
 

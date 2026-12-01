@@ -1,10 +1,10 @@
-module.exports = {
+export const siteConfig = {
   author: "David Le",
   siteDescription: "Vietnamese software engineer based in Europe",
-  siteUrl: "https://davidle.gatsbyjs.io/",
+  siteUrl: "https://davele-itsme.github.io/david-le-portfolio/",
   siteTitle: "Product Builder",
-  siteLanguage: "en_US",
-  siteIcon: "static/favicon.png",
+  siteLanguage: "en",
+  siteIcon: "favicon.png",
   seoTitleSuffix: "Portfolio",
   useCookieBar: false,
   googleAnalyticsTrackingId: "",
@@ -13,17 +13,17 @@ module.exports = {
     {
       name: "/ Home",
       anchor: "main",
-      url: "/#main",
+      url: "#main",
     },
     {
       name: "/ About",
       anchor: "about",
-      url: "/#about",
+      url: "#about",
     },
     {
       name: "/ Work",
       anchor: "work",
-      url: "/#work",
+      url: "#work",
     },
     {
       name: "/ Contact",
@@ -32,3 +32,5 @@ module.exports = {
     },
   ],
 };
+
+export const { navLinks } = siteConfig;

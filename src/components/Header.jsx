@@ -1,22 +1,22 @@
-import React, { useState } from "react";
-import PropTypes from "prop-types";
+import { useState } from "react";
 import { AiFillGithub, AiFillLinkedin, AiFillMail } from "react-icons/ai";
-import NavMenu from "./NavMenu";
-import NavToggler from "./NavToggler";
-import { StyledA, StyledHeader, StyledLogo } from "./StyledFonts";
+import NavMenu from "./NavMenu.jsx";
+import NavToggler from "./NavToggler.jsx";
 
-function Header({ author }) {
+function Header({ author = "David Le", base = "/" }) {
   const [isNavOpen, setIsNavOpen] = useState(false);
 
   const handleLogoClick = () => {
     setIsNavOpen(false);
     if (typeof window !== "undefined" && window.fullpage_api) {
       window.fullpage_api.moveTo("main");
+    } else if (typeof window !== "undefined") {
+      window.location.assign(base);
     }
   };
 
   return (
-    <StyledHeader>
+    <header className="site-header">
       <div
         className="row-div"
         role="button"
@@ -29,7 +29,10 @@ function Header({ author }) {
         }}
         style={{ gap: "10px", cursor: "pointer" }}
       >
-        <StyledLogo style={{ display: "inline-flex", alignItems: "center" }}>
+        <span
+          className="site-logo"
+          style={{ display: "inline-flex", alignItems: "center" }}
+        >
           <svg
             viewBox="0 0 74 64"
             width="34"
@@ -58,57 +61,52 @@ function Header({ author }) {
               strokeLinejoin="round"
             />
           </svg>
-        </StyledLogo>
-        <StyledLogo>{author}</StyledLogo>
+        </span>
+        <span className="site-logo">{author}</span>
       </div>
 
       {isNavOpen ? (
-        <NavMenu closeMenu={() => setIsNavOpen(false)} />
+        <NavMenu closeMenu={() => setIsNavOpen(false)} base={base} />
       ) : null}
 
       <div className="row-div">
-        <StyledA
+        <a
+          className="social-link"
           href="https://github.com/davele-itsme"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Github"
         >
           <AiFillGithub fontSize="2em" />
-        </StyledA>
+        </a>
 
-        <StyledA
+        <a
+          className="social-link"
           href="https://www.linkedin.com/in/dave-le/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Linkedin"
         >
           <AiFillLinkedin fontSize="2em" />
-        </StyledA>
+        </a>
 
-        <StyledA
-          href="mailto: ledaodavid@gmail.com"
+        <a
+          className="social-link"
+          href="mailto:ledaodavid@gmail.com"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Mail"
         >
           <AiFillMail fontSize="2em" />
-        </StyledA>
+        </a>
 
         <NavToggler
           onClick={() => setIsNavOpen(!isNavOpen)}
           isOpen={isNavOpen}
         />
       </div>
-    </StyledHeader>
+    </header>
   );
 }
-
-Header.propTypes = {
-  author: PropTypes.string,
-};
-
-Header.defaultProps = {
-  author: "David Le",
-};
 
 export default Header;
