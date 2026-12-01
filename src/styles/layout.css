@@ -1439,15 +1439,9 @@ body::before {
 
   .timeline-section .timeline-stage {
     flex-shrink: 0;
+    min-height: 100%;
     margin-block: auto;
-  }
-
-  .timeline-split-wrap.is-first-half .timeline-center-spine {
-    bottom: 0;
-  }
-
-  .timeline-split-wrap.is-second-half .timeline-center-spine {
-    top: 0;
+    overflow: clip;
   }
 
   .main-container {
