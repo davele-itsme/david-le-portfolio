@@ -25,11 +25,6 @@ export const siteConfig = {
       anchor: "work",
       url: "#work",
     },
-    {
-      name: "/ Contact",
-      url: "mailto:ledaodavid@gmail.com",
-      external: true,
-    },
   ],
 };
 
