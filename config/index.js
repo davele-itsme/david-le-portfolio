@@ -1,7 +1,7 @@
 export const siteConfig = {
   author: "David Le",
   siteDescription: "Vietnamese software engineer based in Europe",
-  siteUrl: "https://davele-itsme.github.io/david-le-portfolio/",
+  siteUrl: "https://dave-le.com/",
   siteTitle: "Product Builder",
   siteLanguage: "en",
   siteIcon: "favicon.png",

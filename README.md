@@ -5,11 +5,11 @@
 **Vietnamese software engineer based in Europe**  
 *Senior Software Engineer, Payments & Acquiring · Product Builder · FinTech & Systems*
 
-### 👉 [Visit the Live Portfolio](https://davele-itsme.github.io/david-le-portfolio/)
+### 👉 [Visit the Live Portfolio](https://dave-le.com/)
 
 <br />
 
-[![David Le Portfolio Home](docs/screenshots/hero.png)](https://davele-itsme.github.io/david-le-portfolio/)
+[![David Le Portfolio Home](docs/screenshots/hero.png)](https://dave-le.com/)
 
 </div>
 
@@ -43,7 +43,7 @@ Personal portfolio website built with **Astro** and **React**, featuring a calm 
 - **Framework:** [Astro](https://astro.build/) (`^7.4.13`) + [`@astrojs/react`](https://docs.astro.build/en/guides/integrations-guide/react/) (`^7.1.9`) + [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
 - **UI & Interactions:** React 18, `parallax-js`, `react-typed`, `react-icons`
 - **Styling:** Custom CSS (`src/styles/layout.css`, `src/styles/typography.css`) with Futura & Varela fonts
-- **Deployment:** GitHub Pages via `.github/workflows/deploy.yml` (`https://davele-itsme.github.io/david-le-portfolio/`)
+- **Deployment:** GitHub Pages via `.github/workflows/deploy.yml` (`https://dave-le.com/`)
 
 ---
 
@@ -96,7 +96,7 @@ npm run format
 
 ## 📬 Let's Connect
 
-- **🌐 Website:** [davele-itsme.github.io/david-le-portfolio](https://davele-itsme.github.io/david-le-portfolio/)
+- **🌐 Website:** [dave-le.com](https://dave-le.com/)
 - **💼 LinkedIn:** [linkedin.com/in/dave-le](https://www.linkedin.com/in/dave-le/)
 - **🐙 GitHub:** [github.com/davele-itsme](https://github.com/davele-itsme)
 - **✉️ Email:** [ledaodavid@gmail.com](mailto:ledaodavid@gmail.com)

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://davele-itsme.github.io/david-le-portfolio/sitemap-index.xml
+Sitemap: https://dave-le.com/sitemap-index.xml

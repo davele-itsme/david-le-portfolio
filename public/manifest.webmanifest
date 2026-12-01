@@ -1,13 +1,13 @@
 {
   "name": "David Le",
   "short_name": "David Le",
-  "start_url": "/david-le-portfolio/",
+  "start_url": "/",
   "background_color": "#020b16",
   "theme_color": "#020b16",
   "display": "minimal-ui",
   "icons": [
     {
-      "src": "/david-le-portfolio/favicon.png",
+      "src": "/favicon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
