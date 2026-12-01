@@ -46,6 +46,8 @@ html {
   font-family: var(--font-sans);
   height: 100%;
   color: #ffffff;
+  background-color: var(--bg-deep);
+  overflow: hidden;
   -ms-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   -ms-overflow-style: none;
@@ -64,18 +66,28 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
+}
+
+/* Fixed viewport night-sky glow so gradient stays locked across all sections */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
   background: radial-gradient(
     ellipse at 24% 20%,
     var(--bg-glow) 0%,
     var(--bg-mid) 56%,
     var(--bg-deep) 100%
   );
+  pointer-events: none;
+  z-index: -1;
 }
 
 .main-container {
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 /* Soft directional atmospheric vignette so foreground stages always read clearly against the moon */
@@ -93,19 +105,26 @@ body {
   z-index: 1;
 }
 
-#fullpage {
+.page-sections {
   position: relative;
   z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.page-sections.is-animated {
+  -webkit-transition: transform 700ms ease;
+  transition: transform 700ms ease;
 }
 
 .section {
-  height: 100vh;
+  position: relative;
+  height: 100%;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
-}
-
-.fp-overflow {
-  width: 100%;
 }
 
 /* Reusable Smoked-Crystal Card with signature Chromatic Top Specular Lip */
@@ -234,32 +253,6 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-}
-
-.social-icon-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  font-size: 1.22rem;
-  color: rgba(255, 255, 255, 0.82);
-  background: rgba(6, 15, 30, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.social-icon-link:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
-  transform: translateY(-1px);
 }
 
 .contact-cta-btn {
@@ -420,7 +413,7 @@ body {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent-soft);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .styled-h1 {
@@ -431,6 +424,8 @@ body {
   letter-spacing: 0.03em;
   color: #ffffff;
   margin: 0;
+  padding-block: 0.18em;
+  animation: text 3s ease 1 both;
 }
 
 .styled-h2 {
@@ -446,6 +441,7 @@ body {
   font-family: "Futura light", var(--font-sans);
   font-size: clamp(1.02rem, 1.25vw, 1.38rem);
   color: rgba(255, 255, 255, 0.88);
+  animation: text 0.8s ease both;
 }
 
 .section-header-row {
@@ -466,8 +462,9 @@ body {
 .animated-logo {
   position: relative;
   display: inline-flex;
+  justify-content: center;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .moving-area {
@@ -476,14 +473,13 @@ body {
   position: absolute;
   height: 100%;
   width: 100%;
-  animation: line 3s alternate 1;
-  animation-fill-mode: forwards;
+  animation: line 3s ease 1 forwards;
   pointer-events: none;
 }
 
 .moving-line {
   width: 100%;
-  height: 4px;
+  height: 5px;
   background-color: var(--accent);
   border-radius: 999px;
 }
@@ -915,14 +911,14 @@ body {
   }
 }
 
-@keyframes heroReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(14px);
+@keyframes text {
+  0%,
+  25% {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
   }
+  50%,
   100% {
-    opacity: 1;
-    transform: translateY(0);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 }
 
@@ -986,7 +982,7 @@ body {
 }
 
 /* ==========================================================================
-   TABLETS & MOBILE (<= 980px — Native vertical scroll via responsiveWidth)
+   TABLETS & MOBILE (<= 980px — Native free vertical scroll)
    ========================================================================== */
 @media (max-width: 980px) {
   html,
@@ -999,26 +995,29 @@ body {
   }
 
   .main-container,
-  #fullpage {
+  .page-sections {
     width: 100%;
     max-width: 100vw;
+    height: auto;
+    overflow: visible;
     overflow-x: clip;
+    transform: none !important;
+    transition: none !important;
   }
 
-  .section,
-  .fp-section,
-  .fp-tableCell,
-  .fp-overflow {
-    width: 100% !important;
-    max-width: 100vw !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
+  .section {
+    display: block;
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
 
   .section[data-anchor="main"] {
-    min-height: 100svh !important;
+    min-height: 100svh;
     display: flex;
+    flex-direction: row;
     align-items: center;
   }
 
@@ -1099,10 +1098,6 @@ body {
   .island-nav-link {
     padding: 5px 8px;
     font-size: 0.78rem;
-  }
-
-  .social-icon-link {
-    display: none;
   }
 
   .contact-cta-btn {

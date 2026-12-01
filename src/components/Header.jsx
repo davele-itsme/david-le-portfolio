@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 
 const SECTIONS = [
   { label: "Home", anchor: "main" },
@@ -9,7 +8,12 @@ const SECTIONS = [
 
 const EMAIL = "ledaodavid@gmail.com";
 
-function Header({ author = "David Le", base = "/", activeSection = "main" }) {
+function Header({
+  author = "David Le",
+  base = "/",
+  activeSection = "main",
+  onNavigate,
+}) {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const contactRef = useRef(null);
@@ -41,15 +45,20 @@ function Header({ author = "David Le", base = "/", activeSection = "main" }) {
     event.preventDefault();
     setIsContactOpen(false);
 
-    if (typeof window !== "undefined" && window.fullpage_api) {
-      window.fullpage_api.moveTo(anchor);
+    if (onNavigate) {
+      onNavigate(anchor);
       return;
     }
 
     if (typeof document !== "undefined") {
-      const target = document.querySelector(`[data-anchor="${anchor}"]`);
+      const target =
+        document.getElementById(anchor) ||
+        document.querySelector(`[data-anchor="${anchor}"]`);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (typeof window !== "undefined") {
+          window.history.pushState(null, "", `#${anchor}`);
+        }
         return;
       }
     }
@@ -131,26 +140,6 @@ function Header({ author = "David Le", base = "/", activeSection = "main" }) {
       </div>
 
       <div className="header-right-actions" ref={contactRef}>
-        <a
-          className="social-icon-link"
-          href="https://github.com/davele-itsme"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-        >
-          <AiFillGithub />
-        </a>
-
-        <a
-          className="social-icon-link"
-          href="https://www.linkedin.com/in/dave-le/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-        >
-          <AiFillLinkedin />
-        </a>
-
         <button
           type="button"
           className={`contact-cta-btn${isContactOpen ? " is-open" : ""}`}

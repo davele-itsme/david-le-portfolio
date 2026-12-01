@@ -21,9 +21,20 @@ function NavMenu({ closeMenu, base = "/" }) {
     event.preventDefault();
     closeMenu();
 
-    if (anchor && typeof window !== "undefined" && window.fullpage_api) {
-      window.fullpage_api.moveTo(anchor);
-    } else if (typeof window !== "undefined") {
+    if (anchor && typeof document !== "undefined") {
+      const target =
+        document.getElementById(anchor) ||
+        document.querySelector(`[data-anchor="${anchor}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (typeof window !== "undefined") {
+          window.history.pushState(null, "", `#${anchor}`);
+        }
+        return;
+      }
+    }
+
+    if (typeof window !== "undefined") {
       window.location.assign(`${base}${url}`);
     }
   };
