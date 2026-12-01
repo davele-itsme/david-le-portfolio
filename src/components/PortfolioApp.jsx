@@ -436,7 +436,8 @@ function PortfolioApp({ base = "/" }) {
                 <ReactTyped
                   strings={[
                     "/ Product-minded Software Engineer",
-                    "/ FinTech & DDD Practitioner",
+                    "/ FinTech Domain Expert",
+                    "/ Domain-Driven Design Practitioner",
                     "/ Product Builder",
                     "/ AI-Driven Engineering",
                     "/ Advocate for continuous learning",

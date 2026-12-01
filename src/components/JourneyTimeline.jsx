@@ -15,7 +15,7 @@ const SLIDE_ONE_MILESTONES = [
     summary:
       "Leading the acquiring domain for Mews's regulated Electronic Money Institution licence in Europe.",
     details:
-      "Operating as Tech Lead and Product Builder on Mews Financial Services (authorized by De Nederlandsche Bank), shaping product and technical trade-offs end-to-end as Mews becomes the first hospitality OS in the EEA to unify hotel operations and regulated finance.",
+      "Operating as Tech Lead and Product Builder on Mews Financial Services (authorized by De Nederlandsche Bank), shaping the product and technical roadmap end-to-end as Mews becomes the first hospitality OS in the EEA to unify hotel operations and regulated finance.",
     tags: [
       "Acquiring Tech Lead",
       "EEA EMI",
