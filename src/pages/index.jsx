@@ -51,7 +51,10 @@ function IndexPage() {
                     loop
                   />
                 </StyledP>
-                <img src="profile.png" alt="Profile" id="profile" />
+                <picture style={{ display: "contents" }}>
+                  <source srcSet="profile.webp" type="image/webp" />
+                  <img src="profile.png" alt="Profile" id="profile" />
+                </picture>
               </div>
             </div>
             <div data-anchor="about" className="section">
