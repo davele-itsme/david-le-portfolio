@@ -41,37 +41,76 @@ const PROJECTS = [
 ];
 
 const WORK_ITEM_DELAYS_MS = [0, 140, 280, 420, 560];
+const MOBILE_MEDIA_QUERY = "(max-width: 980px)";
 
 function ProjectsAndSkills({ isActive = false }) {
   const [revealedCount, setRevealedCount] = useState(0);
-  const completedRef = useRef(false);
+  const stageRef = useRef(null);
+  const startedRef = useRef(false);
+  const timersRef = useRef([]);
 
   useEffect(() => {
-    if (!isActive || completedRef.current) return undefined;
+    if (startedRef.current) return undefined;
 
-    const timers = [];
-    const startTimer = window.setTimeout(() => {
-      WORK_ITEM_DELAYS_MS.forEach((delayMs, index) => {
-        const itemTimer = window.setTimeout(() => {
-          setRevealedCount((prev) => Math.max(prev, index + 1));
-          if (index === WORK_ITEM_DELAYS_MS.length - 1) {
-            completedRef.current = true;
-          }
-        }, delayMs);
-        timers.push(itemTimer);
-      });
-    }, 380);
+    const startReveal = (initialDelayMs, stepScale = 1) => {
+      if (startedRef.current) return;
+      startedRef.current = true;
 
-    timers.push(startTimer);
-    return () => {
-      if (!completedRef.current) {
-        timers.forEach((id) => window.clearTimeout(id));
-      }
+      const startTimer = window.setTimeout(() => {
+        WORK_ITEM_DELAYS_MS.forEach((delayMs, index) => {
+          const itemTimer = window.setTimeout(
+            () => {
+              setRevealedCount((prev) => Math.max(prev, index + 1));
+            },
+            Math.round(delayMs * stepScale),
+          );
+          timersRef.current.push(itemTimer);
+        });
+      }, initialDelayMs);
+
+      timersRef.current.push(startTimer);
     };
+
+    const isMobile =
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.(MOBILE_MEDIA_QUERY).matches);
+
+    if (isActive) {
+      startReveal(isMobile ? 50 : 380, isMobile ? 0.4 : 1);
+      return undefined;
+    }
+
+    if (
+      isMobile &&
+      stageRef.current &&
+      typeof IntersectionObserver !== "undefined"
+    ) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            startReveal(50, 0.4);
+          }
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -5% 0px" },
+      );
+
+      observer.observe(stageRef.current);
+      return () => observer.disconnect();
+    }
+
+    return undefined;
   }, [isActive]);
 
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
+
   return (
-    <div className="section-stage work-stage">
+    <div ref={stageRef} className="section-stage work-stage">
       <div
         className={`section-header-row work-anim-item${revealedCount >= 1 ? " is-work-revealed" : ""}`}
       >

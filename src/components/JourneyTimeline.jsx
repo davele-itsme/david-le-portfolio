@@ -4,35 +4,74 @@ import {
   SLIDE_TWO_MILESTONES,
 } from "../data/timeline.js";
 
-function useFirstVisitSequence(isActive, rowDelaysMs) {
+const MOBILE_MEDIA_QUERY = "(max-width: 980px)";
+
+function useFirstVisitSequence(isActive, rowDelaysMs, wrapRef) {
   const [spineStarted, setSpineStarted] = useState(false);
   const [revealedCount, setRevealedCount] = useState(0);
-  const completedRef = useRef(false);
+  const startedRef = useRef(false);
+  const timersRef = useRef([]);
 
   useEffect(() => {
-    if (!isActive || completedRef.current) return undefined;
+    if (startedRef.current) return undefined;
 
-    const timers = [];
-    const startTimer = window.setTimeout(() => {
-      setSpineStarted(true);
-      rowDelaysMs.forEach((delayMs, index) => {
-        const rowTimer = window.setTimeout(() => {
-          setRevealedCount((prev) => Math.max(prev, index + 1));
-          if (index === rowDelaysMs.length - 1) {
-            completedRef.current = true;
-          }
-        }, delayMs);
-        timers.push(rowTimer);
-      });
-    }, 420);
+    const startSequence = (initialDelayMs, stepScale = 1) => {
+      if (startedRef.current) return;
+      startedRef.current = true;
 
-    timers.push(startTimer);
-    return () => {
-      if (!completedRef.current) {
-        timers.forEach((id) => window.clearTimeout(id));
-      }
+      const startTimer = window.setTimeout(() => {
+        setSpineStarted(true);
+        rowDelaysMs.forEach((delayMs, index) => {
+          const rowTimer = window.setTimeout(
+            () => {
+              setRevealedCount((prev) => Math.max(prev, index + 1));
+            },
+            Math.round(delayMs * stepScale),
+          );
+          timersRef.current.push(rowTimer);
+        });
+      }, initialDelayMs);
+
+      timersRef.current.push(startTimer);
     };
-  }, [isActive, rowDelaysMs]);
+
+    const isMobile =
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.(MOBILE_MEDIA_QUERY).matches);
+
+    if (isActive) {
+      startSequence(isMobile ? 60 : 420, isMobile ? 0.45 : 1);
+      return undefined;
+    }
+
+    if (
+      isMobile &&
+      wrapRef?.current &&
+      typeof IntersectionObserver !== "undefined"
+    ) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            startSequence(60, 0.45);
+          }
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+      );
+
+      observer.observe(wrapRef.current);
+      return () => observer.disconnect();
+    }
+
+    return undefined;
+  }, [isActive, rowDelaysMs, wrapRef]);
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
 
   return { spineStarted, revealedCount };
 }
@@ -151,9 +190,11 @@ const SLIDE_TWO_DELAYS_MS = [180, 620, 1060, 1500];
 
 export function JourneySlideOne({ isActive = false, onNavigate }) {
   const [openId, setOpenId] = useState(null);
+  const wrapRef = useRef(null);
   const { spineStarted, revealedCount } = useFirstVisitSequence(
     isActive,
     SLIDE_ONE_DELAYS_MS,
+    wrapRef,
   );
 
   return (
@@ -169,6 +210,7 @@ export function JourneySlideOne({ isActive = false, onNavigate }) {
       </div>
 
       <div
+        ref={wrapRef}
         className={`timeline-split-wrap is-first-half${spineStarted ? " is-revealed" : ""}`}
       >
         <div className="timeline-center-spine" aria-hidden="true" />
@@ -204,14 +246,17 @@ export function JourneySlideOne({ isActive = false, onNavigate }) {
 
 export function JourneySlideTwo({ isActive = false, onNavigate }) {
   const [openId, setOpenId] = useState(null);
+  const wrapRef = useRef(null);
   const { spineStarted, revealedCount } = useFirstVisitSequence(
     isActive,
     SLIDE_TWO_DELAYS_MS,
+    wrapRef,
   );
 
   return (
     <div className="section-stage timeline-stage is-slide-two">
       <div
+        ref={wrapRef}
         className={`timeline-split-wrap is-second-half${spineStarted ? " is-revealed" : ""}`}
       >
         <div className="timeline-center-spine" aria-hidden="true" />
