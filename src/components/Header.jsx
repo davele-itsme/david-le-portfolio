@@ -147,6 +147,7 @@ function Header({
           aria-haspopup="dialog"
           onClick={() => setIsContactOpen((prev) => !prev)}
         >
+          <span className="cta-dot" aria-hidden="true" />
           <span>Get in touch</span>
           <span className="cta-arrow" aria-hidden="true">
             ↗

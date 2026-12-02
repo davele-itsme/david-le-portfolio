@@ -279,9 +279,9 @@
   }
 
   .header-left-island {
-    padding: 6px 10px;
+    padding: 5px 7px 5px 10px;
     gap: 10px;
-    border-radius: 12px;
+    border-radius: 999px;
   }
 
   .site-logo-text {
@@ -294,14 +294,14 @@
   }
 
   .island-nav-link {
-    padding: 5px 8px;
+    padding: 5px 9px;
     font-size: 0.78rem;
   }
 
   .contact-cta-btn {
-    padding: 8px 12px;
+    padding: 7px 12px;
     font-size: 0.78rem;
-    border-radius: 11px;
+    border-radius: 999px;
   }
 
   .contact-popover {
