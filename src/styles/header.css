@@ -151,15 +151,27 @@
 .cta-arrow {
   font-size: 0.85rem;
   color: #ffb3b9;
+  transition: transform 0.2s ease;
+}
+
+.contact-cta-btn.is-open .cta-arrow {
+  transform: rotate(90deg);
 }
 
 .contact-popover {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 292px;
-  padding: 16px;
-  border-radius: 16px;
+  width: 276px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(8, 15, 29, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   z-index: 120;
   animation: popoverIn 0.16s ease-out;
 }
@@ -176,74 +188,138 @@
 }
 
 .contact-popover-kicker {
+  padding: 2px 4px 8px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.63rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-soft);
-  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.48);
 }
 
-.contact-email-row {
+.contact-email-btn {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 9px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  margin-bottom: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.contact-email-btn:hover,
+.contact-email-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  outline: none;
 }
 
 .contact-email-text {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.94);
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.contact-copy-btn {
-  padding: 4px 10px;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 77, 90, 0.45);
-  background: rgba(255, 77, 90, 0.2);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.73rem;
-  font-weight: 500;
-  cursor: pointer;
   white-space: nowrap;
-  transition: background 0.18s ease;
 }
 
-.contact-copy-btn:hover {
-  background: rgba(255, 77, 90, 0.36);
+.contact-copy-pill {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.contact-email-btn:hover .contact-copy-pill {
+  background: rgba(255, 77, 90, 0.24);
+  color: #ffffff;
+}
+
+.contact-email-btn.is-copied {
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.contact-email-btn.is-copied .contact-copy-pill {
+  background: rgba(52, 211, 153, 0.18);
+  color: #a7f3d0;
+}
+
+.contact-popover-divider {
+  height: 1px;
+  margin: 10px 4px;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .contact-popover-links {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .contact-action-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 8px 10px;
   border-radius: 9px;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.81rem;
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
   transition:
-    background 0.18s ease,
-    color 0.18s ease;
+    background 0.16s ease,
+    color 0.16s ease;
 }
 
-.contact-action-link:hover {
+.contact-action-label {
+  font-weight: 500;
+}
+
+.contact-action-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: rgba(255, 255, 255, 0.44);
+  transition: color 0.16s ease;
+}
+
+.contact-action-arrow {
+  font-size: 0.78rem;
+  transition:
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.contact-action-link:hover,
+.contact-action-link:focus-visible {
   background: rgba(255, 255, 255, 0.07);
   color: #ffffff;
+  outline: none;
 }
 
+.contact-action-link:hover .contact-action-meta,
+.contact-action-link:focus-visible .contact-action-meta {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.contact-action-link:hover .contact-action-arrow,
+.contact-action-link:focus-visible .contact-action-arrow {
+  color: var(--accent-soft);
+  transform: translate(1px, -1px);
+}

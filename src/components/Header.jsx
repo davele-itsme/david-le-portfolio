@@ -155,25 +155,35 @@ function Header({
 
         {isContactOpen ? (
           <div
-            className="crystal-card contact-popover"
+            className="contact-popover"
             role="dialog"
             aria-label="Contact options"
           >
-            <div className="contact-popover-kicker">Direct Contact</div>
-            <div className="contact-email-row">
+            <div className="contact-popover-kicker">Get in touch</div>
+
+            <button
+              type="button"
+              className={`contact-email-btn${copied ? " is-copied" : ""}`}
+              onClick={handleCopyEmail}
+              aria-label={`Copy email address ${EMAIL}`}
+            >
               <span className="contact-email-text">{EMAIL}</span>
-              <button
-                type="button"
-                className="contact-copy-btn"
-                onClick={handleCopyEmail}
-              >
-                {copied ? "Copied ✓" : "Copy"}
-              </button>
-            </div>
+              <span className="contact-copy-pill">
+                {copied ? "Copied" : "Copy"}
+              </span>
+            </button>
+
+            <div className="contact-popover-divider" aria-hidden="true" />
+
             <div className="contact-popover-links">
               <a className="contact-action-link" href={`mailto:${EMAIL}`}>
-                <span>Open email client</span>
-                <span aria-hidden="true">↗</span>
+                <span className="contact-action-label">Email client</span>
+                <span className="contact-action-meta">
+                  <span>mailto</span>
+                  <span className="contact-action-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
               </a>
               <a
                 className="contact-action-link"
@@ -181,8 +191,13 @@ function Header({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Message on LinkedIn</span>
-                <span aria-hidden="true">↗</span>
+                <span className="contact-action-label">LinkedIn</span>
+                <span className="contact-action-meta">
+                  <span>/in/dave-le</span>
+                  <span className="contact-action-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
               </a>
               <a
                 className="contact-action-link"
@@ -190,8 +205,13 @@ function Header({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>GitHub (@davele-itsme)</span>
-                <span aria-hidden="true">↗</span>
+                <span className="contact-action-label">GitHub</span>
+                <span className="contact-action-meta">
+                  <span>@davele-itsme</span>
+                  <span className="contact-action-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
               </a>
             </div>
           </div>
